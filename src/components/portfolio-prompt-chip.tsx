@@ -24,8 +24,8 @@ export function PortfolioPromptChip({
           ? 'min-h-11 gap-3 px-[18px] py-[7px] text-[15px] leading-[22px] max-md:text-[14px] max-md:leading-5'
           : 'min-h-11 px-[18px] py-[9px] text-[16px] leading-[22px] max-md:text-[14px] max-md:leading-5',
         emphasis
-          ? clsx('border-[#DEDFE5] bg-white text-[#5A5E68]', portfolioChipSurface)
-          : clsx('border-[#ECECF1] bg-[rgba(255,255,255,0.92)] text-[#5A5E68]', portfolioChipSurface),
+          ? clsx('border-stroke bg-surface text-copy', portfolioChipSurface)
+          : clsx('border-stroke bg-[rgba(255,255,255,0.92)] text-copy', portfolioChipSurface),
       )}
     >
       {chip.label}

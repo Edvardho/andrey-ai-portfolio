@@ -17,7 +17,7 @@ import { portfolioFocusRing, portfolioPrimaryAction } from './portfolio-interact
 import { PortfolioPromptChip } from './portfolio-prompt-chip';
 import { PortfolioStructuredIntroPreview } from './portfolio-structured-intro-preview';
 
-const BODY_TEXT_CLASS = 'text-[16px] font-normal leading-[23px] tracking-[0] text-[#202129]';
+const BODY_TEXT_CLASS = 'text-[16px] font-normal leading-[23px] tracking-[0] text-foreground';
 
 type Props = {
   experience: ExperienceContent;
@@ -32,7 +32,7 @@ type Props = {
 function Section({ title, body }: { title: string; body: string }) {
   return (
     <section className="w-full max-w-[798px] space-y-[10px]">
-      <h4 className="text-[16px] font-semibold leading-[22px] text-[#202129]">{title}</h4>
+      <h4 className="text-[16px] font-semibold leading-[22px] text-foreground">{title}</h4>
       <p className={BODY_TEXT_CLASS}>{body}</p>
     </section>
   );
@@ -41,10 +41,10 @@ function Section({ title, body }: { title: string; body: string }) {
 function MetricCard({ value, label, compact }: { value: string; label: string; compact: boolean }) {
   return (
     <div className={compact
-      ? 'flex w-[202px] shrink-0 flex-col gap-1 rounded-xl border border-[#EBEDF2] bg-white p-3'
-      : 'flex min-h-[76px] w-[212px] shrink-0 flex-col gap-[6px] rounded-[18px] border border-[#E7EAF2] bg-[#FAFBFF] px-4 py-[14px]'}>
-      <p className={compact ? 'text-[16px] font-bold leading-[normal] text-[#202129]' : 'text-[18px] font-semibold leading-6 text-[#202332]'}>{value}</p>
-      <p className={compact ? 'whitespace-pre-line text-[12px] leading-[normal] text-[#8B8D9B]' : 'whitespace-pre-line text-[13px] leading-[18px] text-[#50525A]'}>{label}</p>
+      ? 'flex w-[202px] shrink-0 flex-col gap-1 rounded-xl border border-stroke glass-soft p-3'
+      : 'flex min-h-[76px] w-[212px] shrink-0 flex-col gap-[6px] rounded-[18px] border border-stroke glass-soft px-4 py-[14px]'}>
+      <p className={compact ? 'text-[16px] font-bold leading-[normal] text-foreground' : 'text-[18px] font-semibold leading-6 text-foreground'}>{value}</p>
+      <p className={compact ? 'whitespace-pre-line text-[12px] leading-[normal] text-muted' : 'whitespace-pre-line text-[13px] leading-[18px] text-copy'}>{label}</p>
     </div>
   );
 }
@@ -87,7 +87,7 @@ export function PortfolioStructuredExperienceSummary({
 
   return (
     <PortfolioAssistantMessageFrame showHeader={false} showLeadingBadge={false} chrome="bare" layoutMode={layoutMode}>
-      <div className="text-[#202129]">
+      <div className="text-foreground">
         {showAssistantIdentity ? (
           <motion.div className="flex items-center" {...getRevealProps(0)}>
             <PortfolioAssistantIdentityHeader layoutMode={layoutMode} strong={compact} />
@@ -102,10 +102,10 @@ export function PortfolioStructuredExperienceSummary({
             layoutMode={layoutMode}
           />
           <div className="min-w-0 flex-1 space-y-2">
-            <h3 className={compact ? 'text-[16px] font-semibold leading-[normal] text-[#202129]' : 'text-[20px] font-semibold leading-7 text-[#202332]'}>
+            <h3 className={compact ? 'text-[16px] font-semibold leading-[normal] text-foreground' : 'text-[20px] font-semibold leading-7 text-foreground'}>
               {summary.intro.title}
             </h3>
-            <p className={compact ? 'text-[14px] font-normal leading-[1.4] text-[#202129]' : 'text-[16px] font-normal leading-[26px] text-[#202129]'}>
+            <p className={compact ? 'text-[14px] font-normal leading-[1.4] text-foreground' : 'text-[16px] font-normal leading-[26px] text-foreground'}>
               {summary.intro.body}
             </p>
           </div>
@@ -114,8 +114,8 @@ export function PortfolioStructuredExperienceSummary({
         <motion.div {...getRevealProps(contentRevealOffset + 1)}>
           {compact ? (
             <section className="w-full space-y-2">
-              <h4 className="text-[15px] font-semibold leading-[normal] text-[#202129]">{summary.currentWork.title}</h4>
-              <p className="text-[13px] font-normal leading-[1.4] text-[#494A56]">{summary.currentWork.body}</p>
+              <h4 className="text-[15px] font-semibold leading-[normal] text-foreground">{summary.currentWork.title}</h4>
+              <p className="text-[13px] font-normal leading-[1.4] text-copy">{summary.currentWork.body}</p>
             </section>
           ) : (
             <Section title={summary.currentWork.title} body={summary.currentWork.body} />
@@ -123,25 +123,25 @@ export function PortfolioStructuredExperienceSummary({
         </motion.div>
 
         <motion.section className={compact ? 'w-full space-y-4' : 'w-full max-w-[932px] space-y-4'} {...getRevealProps(contentRevealOffset + 2)}>
-          <h4 className={compact ? 'text-[15px] font-semibold leading-[normal] text-[#202129]' : 'text-[16px] font-semibold leading-[22px] text-[#202129]'}>
+          <h4 className={compact ? 'text-[15px] font-semibold leading-[normal] text-foreground' : 'text-[16px] font-semibold leading-[22px] text-foreground'}>
             {summary.workHistory.title}
           </h4>
           <div className={compact ? 'space-y-4' : ''}>
             {summary.workHistory.items.map((item, index) => (
               <div key={item.id}>
-                {compact || index < summary.workHistory.items.length - 1 ? <div className="h-px w-full bg-[#E7EAF2]" /> : null}
+                {compact || index < summary.workHistory.items.length - 1 ? <div className="h-px w-full bg-stroke" /> : null}
                 <div className={compact ? 'space-y-[6px] pt-4' : 'space-y-[6px] py-4'}>
                   <div className="space-y-1">
-                    <p className="w-[257px] text-[13px] font-normal leading-[18px] text-[#5E606A]">
+                    <p className="w-[257px] text-[13px] font-normal leading-[18px] text-copy">
                       {item.period}
                     </p>
-                    <h5 className={compact ? 'text-[16px] font-semibold leading-6 text-[#202332]' : 'text-[18px] font-semibold leading-6 text-[#202332]'}>
+                    <h5 className={compact ? 'text-[16px] font-semibold leading-6 text-foreground' : 'text-[18px] font-semibold leading-6 text-foreground'}>
                       {item.company}
                     </h5>
                   </div>
-                  <p className={compact ? 'text-[13px] font-normal leading-[1.4] text-[#494A56]' : BODY_TEXT_CLASS}>{item.description}</p>
+                  <p className={compact ? 'text-[13px] font-normal leading-[1.4] text-copy' : BODY_TEXT_CLASS}>{item.description}</p>
                   <div className="space-y-[6px] pt-3">
-                    <p className={compact ? 'text-[13px] font-normal leading-[1.4] text-black' : 'text-[16px] font-normal leading-[23px] text-[#202129]'}>
+                    <p className={compact ? 'text-[13px] font-normal leading-[1.4] text-foreground' : 'text-[16px] font-normal leading-[23px] text-foreground'}>
                       {item.resultLabel}
                     </p>
                     <div className={compact ? 'flex min-w-0 gap-2' : 'flex min-w-0 flex-wrap gap-3'}>
@@ -149,8 +149,8 @@ export function PortfolioStructuredExperienceSummary({
                         <span
                           key={tag}
                           className={compact
-                            ? 'min-w-0 flex-1 rounded-[18px] border border-[#E7EAF2] bg-[#FAFBFF] px-[14px] py-3 text-[12px] font-normal leading-[1.4] text-[#494A56]'
-                            : 'w-[206px] shrink-0 rounded-[18px] border border-[#E7EAF2] bg-[#FAFBFF] px-4 py-[14px] text-[13px] font-normal leading-[18px] text-[#50525A]'}
+                            ? 'min-w-0 flex-1 rounded-[18px] border border-stroke glass-soft px-[14px] py-3 text-[12px] font-normal leading-[1.4] text-copy'
+                            : 'w-[206px] shrink-0 rounded-[18px] border border-stroke glass-soft px-4 py-[14px] text-[13px] font-normal leading-[18px] text-copy'}
                         >
                           {tag}
                         </span>
@@ -159,7 +159,7 @@ export function PortfolioStructuredExperienceSummary({
                   </div>
                 </div>
                 {!compact && index < summary.workHistory.items.length - 1 ? (
-                  <div className="h-px w-full bg-[#E7EAF2]" />
+                  <div className="h-px w-full bg-stroke" />
                 ) : null}
               </div>
             ))}
@@ -167,10 +167,10 @@ export function PortfolioStructuredExperienceSummary({
         </motion.section>
 
         <motion.section className={compact ? 'w-full space-y-3' : 'w-full max-w-[798px] space-y-[10px]'} {...getRevealProps(contentRevealOffset + 3)}>
-          <h4 className={compact ? 'text-[15px] font-semibold leading-[normal] text-[#202129]' : 'text-[16px] font-semibold leading-[22px] text-[#202129]'}>
+          <h4 className={compact ? 'text-[15px] font-semibold leading-[normal] text-foreground' : 'text-[16px] font-semibold leading-[22px] text-foreground'}>
             {summary.importantTakeaway.title}
           </h4>
-          <p className={compact ? 'text-[13px] font-normal leading-[1.4] text-[#494A56]' : BODY_TEXT_CLASS}>{summary.importantTakeaway.body}</p>
+          <p className={compact ? 'text-[13px] font-normal leading-[1.4] text-copy' : BODY_TEXT_CLASS}>{summary.importantTakeaway.body}</p>
           <div className={compact ? 'no-scrollbar -mr-4 flex gap-2 overflow-x-auto pt-3 pr-4' : 'flex flex-wrap gap-3 pt-3'}>
             {summary.importantTakeaway.metrics.map((metric) => (
               <MetricCard key={`${metric.value}-${metric.label}`} value={metric.value} label={metric.label} compact={compact} />
@@ -180,7 +180,7 @@ export function PortfolioStructuredExperienceSummary({
 
         {showChips ? (
           <motion.section className={compact ? 'w-full space-y-[10px]' : 'w-full max-w-[932px] space-y-[10px]'} {...getRevealProps(contentRevealOffset + 4)}>
-            <h4 className={compact ? 'text-[16px] font-semibold leading-[1.45] text-[#202129]' : 'text-[16px] font-semibold leading-[22px] text-[#202129]'}>
+            <h4 className={compact ? 'text-[16px] font-semibold leading-[1.45] text-foreground' : 'text-[16px] font-semibold leading-[22px] text-foreground'}>
               {summary.casePromptSection.title}
             </h4>
             <div className={compact ? 'no-scrollbar -mr-4 flex gap-3 overflow-x-auto pr-4' : 'flex flex-wrap gap-3'}>

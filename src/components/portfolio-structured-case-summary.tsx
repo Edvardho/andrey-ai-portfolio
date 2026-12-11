@@ -19,7 +19,7 @@ import { PortfolioCaseCollection } from './portfolio-case-collection';
 import { portfolioFocusRing, portfolioPrimaryAction } from './portfolio-interaction-styles';
 import { PortfolioStructuredIntroPreview } from './portfolio-structured-intro-preview';
 const SUMMARY_BODY_TEXT_16_CLASS =
-  'text-[16px] font-normal leading-[22px] tracking-[0] text-[#202129]';
+  'text-[16px] font-normal leading-[22px] tracking-[0] text-copy';
 
 type Props = {
   caseContent: CaseContent;
@@ -46,10 +46,10 @@ function SummarySection({
   return (
     <section className={compact ? 'w-full space-y-2' : 'w-full max-w-[798px] space-y-[10px]'}>
       <h4 className={compact
-        ? 'text-[15px] font-semibold leading-[18px] text-[#202129]'
-        : 'text-[16px] font-semibold leading-[1.45] text-[#202129]'}>{title}</h4>
+        ? 'text-[15px] font-semibold leading-[18px] text-foreground'
+        : 'text-[16px] font-semibold leading-[1.45] text-foreground'}>{title}</h4>
       <div className={compact
-        ? 'space-y-0 text-[14px] font-normal leading-5 text-[#494A56]'
+        ? 'space-y-0 text-[14px] font-normal leading-5 text-copy'
         : clsx('space-y-0', SUMMARY_BODY_TEXT_16_CLASS)}>
         {body.split('\n').map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -107,7 +107,7 @@ export function PortfolioStructuredCaseSummary({
 
   return (
     <PortfolioAssistantMessageFrame showHeader={false} showLeadingBadge={false} chrome="bare">
-      <div className={compact ? 'space-y-5 text-[#202129]' : 'space-y-8 text-[#202129]'}>
+      <div className={compact ? 'space-y-5 text-foreground' : 'space-y-8 text-foreground'}>
         {showAssistantIdentity ? (
           <motion.div className="flex items-center" {...getRevealProps(0)}>
             <PortfolioAssistantIdentityHeader layoutMode={layoutMode} />
@@ -116,8 +116,8 @@ export function PortfolioStructuredCaseSummary({
 
         <motion.section
           className={compact
-            ? 'w-full rounded-[20px] border border-[#E7EAF2] bg-[#FAFBFF] p-4'
-            : 'w-full max-w-[920px] rounded-[20px] border border-[#E7EAF2] bg-[#FAFBFF] p-4'}
+            ? 'w-full rounded-[20px] border border-stroke glass p-4'
+            : 'w-full max-w-[920px] rounded-[20px] border border-stroke glass p-4'}
           aria-labelledby={`${caseContent.id}-at-a-glance-title`}
           {...getRevealProps(introRevealOrder)}
         >
@@ -129,8 +129,8 @@ export function PortfolioStructuredCaseSummary({
               compactSizeClassName="size-14 rounded-[14px]"
               desktopSizeClassName="size-[66px] rounded-[14px]"
             />
-            <div className="min-w-0 w-[243px] max-w-full flex-1 text-[#202332]">
-              <p className="text-[12px] font-normal leading-4 text-[#777B88]">
+            <div className="min-w-0 w-[243px] max-w-full flex-1 text-foreground">
+              <p className="text-[12px] font-normal leading-4 text-muted">
                 Коротко о кейсе
               </p>
               <h3
@@ -145,8 +145,8 @@ export function PortfolioStructuredCaseSummary({
           </div>
 
           <p className={compact
-            ? 'mt-3 text-[13px] leading-[18px] text-[#494A56]'
-            : 'mt-3 text-[16px] leading-[23px] text-[#202332]'}>
+            ? 'mt-3 text-[13px] leading-[18px] text-copy'
+            : 'mt-3 text-[16px] leading-[23px] text-foreground'}>
             {glance.problem}
           </p>
 
@@ -163,19 +163,19 @@ export function PortfolioStructuredCaseSummary({
               <div
                 key={fact.label}
                 className={clsx(
-                  'min-w-0 rounded-[14px] border bg-white px-3 py-[10px]',
+                  'min-w-0 rounded-[14px] border glass-soft px-3 py-[10px]',
                   fact.className,
                   fact.label === 'Результат' && glance.outcomeTone === 'caution'
-                    ? 'border-[#E9D8B4]'
-                    : 'border-[#E7EAF2]',
+                    ? 'border-caution-stroke'
+                    : 'border-stroke',
                 )}
               >
-                <dt className="text-[11px] leading-4 text-[#777B88]">{fact.label}</dt>
+                <dt className="text-[11px] leading-4 text-muted">{fact.label}</dt>
                 <dd className={clsx(
                   'mt-1 text-[13px] font-medium leading-[18px]',
                   fact.label === 'Результат' && glance.outcomeTone === 'caution'
-                    ? 'text-[#8A5A08]'
-                    : 'text-[#30313A]',
+                    ? 'text-caution'
+                    : 'text-copy',
                 )}>
                   {fact.value}
                 </dd>
@@ -197,8 +197,8 @@ export function PortfolioStructuredCaseSummary({
           {...getRevealProps(disclosureRevealOrder)}
         >
           <h4 className={compact
-            ? 'text-[15px] font-semibold leading-[18px] text-[#202332]'
-            : 'text-[16px] font-semibold leading-[22px] text-[#202332]'}>
+            ? 'text-[15px] font-semibold leading-[18px] text-foreground'
+            : 'text-[16px] font-semibold leading-[22px] text-foreground'}>
             {summary.disclosureTitle}
           </h4>
           <div className="flex flex-col gap-1">
@@ -213,24 +213,22 @@ export function PortfolioStructuredCaseSummary({
                     aria-expanded={expanded}
                     aria-controls={`${caseContent.id}-${item.id}-panel`}
                     className={compact
-                      ? 'flex min-h-8 w-full cursor-pointer items-center gap-6 overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EA2FF] focus-visible:ring-offset-2'
-                      : 'flex h-8 w-full cursor-pointer items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EA2FF] focus-visible:ring-offset-2'}
+                      ? 'flex min-h-8 w-full cursor-pointer items-center gap-6 overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background'
+                      : 'flex h-8 w-full cursor-pointer items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background'}
                     {...getRevealProps(disclosureItemRevealOrder + index, 4)}
                   >
                     <div className="flex min-w-0 flex-1 items-center gap-[10px]">
-                      <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#F1F2FF] text-[12px] font-medium leading-4 text-[#434650]">
+                      <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-[12px] font-medium leading-4 text-copy">
                         {index + 1}
                       </div>
                       <p className={compact
-                        ? 'min-w-0 flex-1 text-[13px] leading-[18px] text-[#494A56]'
-                        : 'min-w-0 flex-1 py-1 text-[16px] leading-6 text-[#202332]'}>{item.label}</p>
+                        ? 'min-w-0 flex-1 text-[13px] leading-[18px] text-copy'
+                        : 'min-w-0 flex-1 py-1 text-[16px] leading-6 text-foreground'}>{item.label}</p>
                     </div>
-                    <div className={compact
-                      ? 'flex size-8 shrink-0 items-center justify-center rounded-full bg-white'
-                      : 'flex size-8 shrink-0 items-center justify-center rounded-full bg-white'}>
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full">
                       <ChevronDown
                         className={clsx(
-                          'size-4 text-[#7A8090] transition-transform duration-200',
+                          'size-4 text-muted transition-transform duration-200',
                           expanded && 'rotate-180',
                         )}
                         strokeWidth={1.8}
@@ -249,10 +247,10 @@ export function PortfolioStructuredCaseSummary({
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col gap-3 pb-6 pt-3">
-                          <div className="h-px w-full bg-[#E7EAF2]" aria-hidden="true" />
+                          <div className="h-px w-full bg-stroke" aria-hidden="true" />
                           <p className={compact
-                            ? 'text-[14px] leading-5 text-[#676767]'
-                            : 'text-[16px] leading-6 text-[#202332]'}>{item.body}</p>
+                            ? 'text-[14px] leading-5 text-muted'
+                            : 'text-[16px] leading-6 text-foreground'}>{item.body}</p>
                           {item.layoutType !== 'text_only' && item.cards?.length ? (
                             <PortfolioCaseCollection
                               items={item.cards}
@@ -280,8 +278,8 @@ export function PortfolioStructuredCaseSummary({
           ? 'w-full space-y-[10px] overflow-visible'
           : 'w-full max-w-[798px] space-y-[10px] overflow-visible'} {...getRevealProps(showcaseRevealOrder)}>
           <h4 className={compact
-            ? 'text-[15px] font-semibold leading-[18px] text-[#202129]'
-            : 'text-[16px] font-semibold leading-[1.45] text-[#202129]'}>
+            ? 'text-[15px] font-semibold leading-[18px] text-foreground'
+            : 'text-[16px] font-semibold leading-[1.45] text-foreground'}>
             {summary.showcaseTitle}
           </h4>
           <PortfolioCaseCollection
@@ -300,12 +298,12 @@ export function PortfolioStructuredCaseSummary({
           ? 'w-full space-y-[10px]'
           : 'w-full max-w-[798px] space-y-[10px]'} {...getRevealProps(resultsRevealOrder)}>
           <h4 className={compact
-            ? 'text-[15px] font-semibold leading-[18px] text-[#202129]'
-            : 'text-[16px] font-semibold leading-[1.45] text-[#202129]'}>
+            ? 'text-[15px] font-semibold leading-[18px] text-foreground'
+            : 'text-[16px] font-semibold leading-[1.45] text-foreground'}>
             {summary.resultsTitle}
           </h4>
           <p className={compact
-            ? 'text-[14px] leading-5 text-[#494A56]'
+            ? 'text-[14px] leading-5 text-copy'
             : SUMMARY_BODY_TEXT_16_CLASS}>{summary.resultsBody}</p>
           {summary.resultMetrics.length ? (
             <div className={compact ? 'flex flex-col gap-2 pt-2' : 'flex flex-wrap gap-3 pt-3'}>
@@ -313,15 +311,15 @@ export function PortfolioStructuredCaseSummary({
                 <div
                   key={`${metric.value}-${metric.label}`}
                   className={compact
-                    ? 'flex min-h-[62px] w-full flex-col gap-1 rounded-[14px] border border-[#E7EAF2] bg-[#FAFBFF] px-3 py-2.5'
-                    : 'flex min-h-[76px] w-[212px] shrink-0 flex-col gap-[6px] rounded-[18px] border border-[#E7EAF2] bg-[#FAFBFF] px-4 py-[14px]'}
+                    ? 'flex min-h-[62px] w-full flex-col gap-1 rounded-[14px] border border-stroke glass-soft px-3 py-2.5'
+                    : 'flex min-h-[76px] w-[212px] shrink-0 flex-col gap-[6px] rounded-[18px] border border-stroke glass-soft px-4 py-[14px]'}
                 >
                   <p className={compact
-                    ? 'text-[15px] font-semibold leading-[19px] text-[#202332]'
-                    : 'text-[18px] font-semibold leading-6 text-[#202332]'}>{metric.value}</p>
+                    ? 'text-[15px] font-semibold leading-[19px] text-foreground'
+                    : 'text-[18px] font-semibold leading-6 text-foreground'}>{metric.value}</p>
                   <p className={compact
-                    ? 'text-[12px] leading-[15px] text-[#8F95A7]'
-                    : 'text-[13px] leading-[18px] text-[#8F95A7]'}>{metric.label}</p>
+                    ? 'text-[12px] leading-[15px] text-subtle'
+                    : 'text-[13px] leading-[18px] text-subtle'}>{metric.label}</p>
                 </div>
               ))}
             </div>

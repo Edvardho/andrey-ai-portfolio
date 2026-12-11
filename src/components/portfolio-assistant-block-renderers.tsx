@@ -22,7 +22,7 @@ import { PortfolioButton } from './portfolio-button';
 import { PortfolioProgressiveText } from './portfolio-progressive-text';
 import { PortfolioAssistantEvidenceCaseBlock } from './portfolio-assistant-evidence-case-block';
 
-const ASSISTANT_BODY_TEXT_CLASS = 'text-[16px] font-normal leading-6 tracking-[0] text-[#202129]';
+const ASSISTANT_BODY_TEXT_CLASS = 'text-[16px] font-normal leading-6 tracking-[0] text-foreground';
 
 type SharedRenderProps = {
   activeCaseId: string | null;
@@ -43,10 +43,10 @@ export function renderCanonicalSummaryBlock(
     case 'lead':
       return (
         <section key={`${block.type}-${index}`} className="space-y-5">
-          <h3 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#11110f] lg:text-[56px]">
+          <h3 className="text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-foreground lg:text-[56px]">
             {block.title}
           </h3>
-          <div className="space-y-4 text-[18px] leading-[1.9] text-[#4e4740]">
+          <div className="space-y-4 text-[18px] leading-[1.9] text-copy">
             {block.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
@@ -56,7 +56,7 @@ export function renderCanonicalSummaryBlock(
     case 'section':
       return (
         <section key={`${block.type}-${index}`} className="max-w-[680px] space-y-4">
-          <h3 className="text-[24px] font-semibold leading-[1.25] text-[#11110f] lg:text-[34px]">{block.title}</h3>
+          <h3 className="text-[24px] font-semibold leading-[1.25] text-foreground lg:text-[34px]">{block.title}</h3>
           <div className={`space-y-4 ${ASSISTANT_BODY_TEXT_CLASS}`}>
             {block.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -67,15 +67,15 @@ export function renderCanonicalSummaryBlock(
     case 'metrics':
       return (
         <section key={`${block.type}-${index}`} className="space-y-4">
-          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-[#11110f]">{block.title}</h3> : null}
+          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-foreground">{block.title}</h3> : null}
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {block.items.map((metric) => (
               <div
                 key={`${metric.value}-${metric.label}`}
-                className="rounded-[26px] border border-[#EBEDF2] bg-[#fcfaf6] p-5"
+                className="rounded-[26px] border border-stroke bg-surface p-5"
               >
-                <div className="text-[28px] font-semibold tracking-[-0.02em] text-[#11110f]">{metric.value}</div>
-                <div className="mt-2 text-[15px] leading-6 text-[#6b645a]">{metric.label}</div>
+                <div className="text-[28px] font-semibold tracking-[-0.02em] text-foreground">{metric.value}</div>
+                <div className="mt-2 text-[15px] leading-6 text-muted">{metric.label}</div>
               </div>
             ))}
           </div>
@@ -84,7 +84,7 @@ export function renderCanonicalSummaryBlock(
     case 'disclosures':
       return (
         <section key={`${block.type}-${index}`} className="space-y-4">
-          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-[#11110f]">{block.title}</h3> : null}
+          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-foreground">{block.title}</h3> : null}
           <div className="space-y-4">
             {block.items.map((item) => (
               <PortfolioDisclosureRow
@@ -102,7 +102,7 @@ export function renderCanonicalSummaryBlock(
     case 'gallery':
       return (
         <section key={`${block.type}-${index}`} className="space-y-4">
-          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-[#11110f]">{block.title}</h3> : null}
+          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-foreground">{block.title}</h3> : null}
           <PortfolioGallery items={block.items} caseId={props.activeCaseId} onOpenArtifact={props.onOpenArtifact} />
         </section>
       );
@@ -121,7 +121,7 @@ export function renderCanonicalSummaryBlock(
 
       return (
         <section key={`${block.type}-${index}`} className="space-y-4">
-          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-[#11110f]">{block.title}</h3> : null}
+          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-foreground">{block.title}</h3> : null}
           <div className="flex flex-wrap gap-3">
             {block.items.map((chip) => (
               <PortfolioPromptChip key={chip.id} chip={chip} onClick={props.onChipClick} emphasis />
@@ -138,11 +138,11 @@ export function renderCanonicalSummaryBlock(
     case 'bullet_list':
       return (
         <section key={`${block.type}-${index}`} className="space-y-4">
-          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-[#11110f]">{block.title}</h3> : null}
+          {block.title ? <h3 className="text-[24px] font-semibold leading-[1.25] text-foreground">{block.title}</h3> : null}
           <ul className={`space-y-3 ${ASSISTANT_BODY_TEXT_CLASS}`}>
             {block.items.map((item) => (
               <li key={item} className="flex gap-3">
-                <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-[#2d2923]" />
+                <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-active" />
                 <span>{item}</span>
               </li>
             ))}
@@ -172,10 +172,10 @@ export function renderConversationalBlock(
       return (
         <section key={`${block.type}-${index}`} className={compact ? 'space-y-2' : 'space-y-4'}>
           <h3 className={compact
-            ? 'text-[15px] font-semibold leading-[19px] text-[#11110f]'
-            : 'text-[24px] font-semibold leading-[1.25] text-[#11110f]'}>{block.title}</h3>
+            ? 'text-[15px] font-semibold leading-[19px] text-foreground'
+            : 'text-[24px] font-semibold leading-[1.25] text-foreground'}>{block.title}</h3>
           <div className={compact
-            ? 'space-y-2 text-[14px] leading-5 text-[#202129]'
+            ? 'space-y-2 text-[14px] leading-5 text-foreground'
             : `space-y-4 ${ASSISTANT_BODY_TEXT_CLASS}`}>
             {block.body.map((paragraph, paragraphIndex) => (
               <p key={paragraph}>
@@ -193,10 +193,10 @@ export function renderConversationalBlock(
       return (
         <section key={`${block.type}-${index}`} className={compact ? 'space-y-2' : 'max-w-[680px] space-y-3'}>
           <h3 className={compact
-            ? 'text-[15px] font-semibold leading-[19px] text-[#11110f]'
-            : 'text-[22px] font-semibold leading-[1.3] text-[#11110f]'}>{block.title}</h3>
+            ? 'text-[15px] font-semibold leading-[19px] text-foreground'
+            : 'text-[22px] font-semibold leading-[1.3] text-foreground'}>{block.title}</h3>
           <div className={compact
-            ? 'space-y-2 text-[14px] leading-5 text-[#202129]'
+            ? 'space-y-2 text-[14px] leading-5 text-foreground'
             : `space-y-3 ${ASSISTANT_BODY_TEXT_CLASS}`}>
             {block.body.map((paragraph, paragraphIndex) => (
               <p key={paragraph}>
@@ -214,10 +214,10 @@ export function renderConversationalBlock(
       return (
         <section key={`${block.type}-${index}`} className={compact ? 'space-y-2' : 'max-w-[680px] space-y-3'}>
           {block.title ? <h3 className={compact
-            ? 'text-[15px] font-semibold leading-[19px] text-[#11110f]'
-            : 'text-[22px] font-semibold leading-[1.3] text-[#11110f]'}>{block.title}</h3> : null}
+            ? 'text-[15px] font-semibold leading-[19px] text-foreground'
+            : 'text-[22px] font-semibold leading-[1.3] text-foreground'}>{block.title}</h3> : null}
           <ul className={compact
-            ? 'space-y-2 text-[14px] leading-5 text-[#202129]'
+            ? 'space-y-2 text-[14px] leading-5 text-foreground'
             : `space-y-3 ${ASSISTANT_BODY_TEXT_CLASS}`}>
             {block.items.map((item, itemIndex) => (
               <motion.li
@@ -234,7 +234,7 @@ export function renderConversationalBlock(
                   delay: progressive ? getListItemRevealTiming(itemIndex).delayMs / 1000 : 0,
                 }}
               >
-                <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-[#2d2923]" />
+                <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-active" />
                 <span>
                   <PortfolioProgressiveText
                     text={item}

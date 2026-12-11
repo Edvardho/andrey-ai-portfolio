@@ -156,13 +156,13 @@ export function PortfolioCompactWorkspace({
   return (
     <div
       ref={workspaceRef}
-      className="portfolio-compact-workspace fixed inset-x-0 top-0 z-0 grid min-h-0 min-w-0 grid-rows-[69px_minmax(0,1fr)_auto] overflow-hidden bg-white"
+      className="portfolio-compact-workspace fixed inset-x-0 top-0 z-0 grid min-h-0 min-w-0 grid-rows-[69px_minmax(0,1fr)_auto] overflow-hidden portfolio-page"
       style={{
         height: 'var(--portfolio-compact-viewport-height, 100dvh)',
         transform: 'translateY(var(--portfolio-compact-viewport-offset, 0px))',
       } as React.CSSProperties}
     >
-      <header className="relative z-20 min-w-0 border-b border-[#EBEDF2] bg-white">
+      <header className="relative z-20 min-w-0 border-b border-stroke bg-chrome">
         <div className="portfolio-compact-frame mx-auto flex h-[69px] w-full min-w-0 max-w-[720px] items-center justify-between px-4">
           <div className="flex min-w-0 items-center gap-3">
             <button
@@ -171,23 +171,23 @@ export function PortfolioCompactWorkspace({
               onClick={() => setDrawerOpen(true)}
               aria-label={isExperience ? 'Вернуться к списку проектов' : 'Открыть мои проекты'}
               aria-expanded={drawerOpen}
-              className={`flex size-11 shrink-0 items-center justify-center rounded-full bg-[#F2F4FF] text-[#202129] ${portfolioFocusRing}`}
+              className={`flex size-11 shrink-0 items-center justify-center rounded-full bg-active text-foreground ${portfolioFocusRing}`}
             >
               {/* The exported Figma glyph is deliberately a two-line, compact menu mark. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/ui/experience-menu.svg" alt="" aria-hidden="true" className="size-4" />
+              <img src="/ui/experience-menu.svg" alt="" aria-hidden="true" className="size-4 interface-icon" />
             </button>
             <div className="min-w-0">
-              <p className={`truncate text-[16px] ${isExperience ? 'font-bold leading-[normal]' : 'font-semibold leading-[19px]'} text-[#202129]`}>
+              <p className={`truncate text-[16px] ${isExperience ? 'font-bold leading-[normal]' : 'font-semibold leading-[19px]'} text-foreground`}>
                 {activeItem?.label ?? 'Портфолио Андрея'}
               </p>
-              <p className={`mt-0.5 truncate ${isExperience ? 'text-[13px] leading-[normal]' : 'text-[12px] leading-4'} text-[#8B8D9B]`}>
+              <p className={`mt-0.5 truncate ${isExperience ? 'text-[13px] leading-[normal]' : 'text-[12px] leading-4'} text-muted`}>
                 {activeItem?.headerSubtitle ?? 'ИИ-ассистент по кейсам'}
               </p>
             </div>
           </div>
           {isExperience ? null : (
-            <div className="relative size-9 shrink-0 overflow-hidden rounded-[12px] bg-[#D1D7E3]">
+            <div className="relative size-9 shrink-0 overflow-hidden rounded-[12px] bg-media">
               {activeItem ? (
               <Image
                 src={activeItem.thumbnailSrc}
@@ -248,7 +248,7 @@ export function PortfolioCompactWorkspace({
         )}
       </div>
 
-      <div className="relative z-20 min-w-0 border-t border-[#F0F1F5] bg-white px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3">
+      <div className="relative z-20 min-w-0 border-t border-stroke bg-background px-4 pb-[calc(12px+env(safe-area-inset-bottom))] pt-3">
         <div className="portfolio-compact-frame mx-auto flex w-full min-w-0 max-w-[720px] flex-col items-center gap-2">
           <PortfolioComposer
             input={input}
@@ -259,7 +259,7 @@ export function PortfolioCompactWorkspace({
             placeholder="Спросите про Андрея: опыт"
             layoutMode="compact"
           />
-          <p className="w-full text-center text-[11px] leading-[13px] text-[#A0A4B3]">
+          <p className="w-full text-center text-[11px] leading-[13px] text-subtle">
             Отвечаю по кейсам, процессам и артефактам Андрея
           </p>
         </div>

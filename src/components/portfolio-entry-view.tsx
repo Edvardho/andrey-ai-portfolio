@@ -21,40 +21,26 @@ const entryProjectPreviewMap: Record<string, EntryProjectPromptPreview> = {
   'alfa-smart': {
     src: '/cases/alfa-smart/entry.png',
     imageClassName: 'absolute h-[197.58%] w-[81.05%] max-w-none left-[9.47%] top-[-1.37%]',
-    fillClassName: 'bg-[#D1D7E3]',
   },
   'expenses-card-holders': {
     src: '/cases/expenses-card-holders/entry.png',
     imageClassName: 'absolute h-[211.44%] w-[84.11%] max-w-none left-[7.94%] top-0',
-    fillStyle: {
-      backgroundImage: 'linear-gradient(140.182deg, rgb(157, 180, 225) 0%, rgb(227, 210, 209) 96.702%)',
-    },
   },
   'subscription-sharing': {
     src: '/cases/subscription-sharing/entry.png',
     imageClassName: 'absolute h-[220.02%] w-[83.23%] max-w-none left-[8.39%] top-[-3.62%]',
-    fillStyle: {
-      backgroundImage: 'linear-gradient(140.182deg, rgb(227, 210, 209) 0%, rgb(194, 215, 202) 96.702%)',
-    },
   },
   'ux-ui-wannabelike': {
     src: '/cases/ux-ui-wannabelike/entry.png',
     imageClassName: 'absolute h-[241.99%] w-full max-w-none left-0 top-[-5.21%]',
-    fillStyle: {
-      backgroundImage: 'linear-gradient(140.182deg, rgb(211, 227, 209) 0%, rgb(32, 40, 56) 96.702%)',
-    },
   },
   chatpoint: {
     src: '/cases/chatpoint/entry.png',
     imageClassName: 'absolute h-[141.99%] w-[180.69%] max-w-none left-[-18.76%] top-[8.07%]',
-    fillClassName: 'bg-[#D1D7E3]',
   },
   siebel: {
     src: '/cases/siebel/entry.png',
     imageClassName: 'absolute h-[134.55%] w-[167.23%] max-w-none left-[-53.98%] top-[3.9%]',
-    fillStyle: {
-      backgroundImage: 'linear-gradient(141.559deg, rgb(255, 205, 205) 35.355%, rgb(255, 246, 212) 106.07%)',
-    },
   },
 };
 
@@ -93,9 +79,9 @@ const metadataChips = [
 ];
 
 const carouselControlClassName = [
-  'inline-flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#EBEDF2] bg-white text-[#5F6474] transition-colors duration-150',
-  'hover:border-[#D7DBE5] hover:bg-[#FAFBFF]',
-  'active:border-[#D7DBE5] active:bg-[#F2F4FF]',
+  'inline-flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-stroke bg-surface text-copy transition-colors duration-150',
+  'hover:border-stroke-strong hover:bg-hover',
+  'active:border-stroke-strong active:bg-active',
   portfolioFocusRing,
 ].join(' ');
 
@@ -137,7 +123,7 @@ export function PortfolioEntryView({
 
   return (
     <motion.div
-      className="absolute inset-0 overflow-hidden bg-white"
+      className="absolute inset-0 overflow-hidden portfolio-page"
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -150,10 +136,10 @@ export function PortfolioEntryView({
           exit={{ y: -28, opacity: 0 }}
           transition={{ duration: 0.48, ease: WORKSPACE_EASE }}
         >
-          <h1 className="text-center text-[78px] font-semibold leading-[84px] tracking-[-0.03em] text-[#11131a]">
+          <h1 className="text-center text-[78px] font-semibold leading-[84px] tracking-[-0.03em] text-foreground">
             Андрей Макаревич
           </h1>
-          <p className="text-center text-[30px] leading-[36px] text-[#707795]">Продуктовый дизайнер</p>
+          <p className="text-center text-[30px] leading-[36px] text-muted">Продуктовый дизайнер</p>
           <div className="mt-[2px] flex flex-wrap items-center justify-center gap-[14px]">
             {metadataChips.map((chip) => (
               <PortfolioMetadataChip key={chip.id} iconSrc={chip.iconSrc} label={chip.label} />
@@ -169,7 +155,7 @@ export function PortfolioEntryView({
         >
           <div className="flex w-[680px] flex-col items-start gap-[10px]">
             <PortfolioAssistantIdentityHeader />
-            <div className="w-[680px] whitespace-pre-wrap text-[16px] font-normal leading-[1.45] text-[#202129]">
+            <div className="w-[680px] whitespace-pre-wrap text-[16px] font-normal leading-[1.45] text-foreground">
               <p>Если нет времени читать всё портфолио — начните отсюда.</p>
               <p>Коротко разберу: кто Андрей, какой кейс смотреть первым и чем подтверждён его опыт.</p>
             </div>
@@ -194,7 +180,7 @@ export function PortfolioEntryView({
               placeholder="Спросите про Андрея: опыт, проекты, процессы, продуктовые решения..."
             />
           </motion.div>
-          <p className="text-center text-[16px] font-normal leading-[22px] text-[#909090]">
+          <p className="text-center text-[16px] font-normal leading-[22px] text-subtle">
             Отвечаю только по кейсам, артефактам и подтверждённым фактам.
           </p>
         </motion.section>
@@ -206,7 +192,7 @@ export function PortfolioEntryView({
           transition={{ duration: 0.44, ease: WORKSPACE_EASE }}
         >
           <div className="flex items-center">
-            <h2 className="text-[24px] font-semibold leading-[30px] text-[#171920]">
+            <h2 className="text-[24px] font-semibold leading-[30px] text-foreground">
               Или откройте конкретный кейс →
             </h2>
             <div className="min-w-px flex-1" />
@@ -218,7 +204,7 @@ export function PortfolioEntryView({
                 aria-label="Прокрутить проекты влево"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/entry/icon-chevron-left.svg" alt="" className="size-4" />
+                <img src="/entry/icon-chevron-left.svg" alt="" className="size-4 interface-icon" />
               </button>
               <button
                 type="button"
@@ -227,7 +213,7 @@ export function PortfolioEntryView({
                 aria-label="Прокрутить проекты вправо"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/entry/icon-chevron-right.svg" alt="" className="size-4" />
+                <img src="/entry/icon-chevron-right.svg" alt="" className="size-4 interface-icon" />
               </button>
             </div>
           </div>

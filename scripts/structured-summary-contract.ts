@@ -469,11 +469,11 @@ function assertCompactCollapsedDisclosureLayout() {
     'Collapsed compact disclosure rows must retain the Figma 32px baseline and 24px content-to-chevron gap',
   );
   assert.ok(
-    source.includes("? 'min-w-0 flex-1 text-[13px] leading-[18px] text-[#494A56]'"),
+    source.includes("? 'min-w-0 flex-1 text-[13px] leading-[18px]"),
     'Collapsed compact disclosure labels must not add vertical padding outside the Figma text line-height',
   );
   assert.ok(
-    source.includes("? 'flex size-8 shrink-0 items-center justify-center rounded-full bg-white'"),
+    source.includes('className="flex size-8 shrink-0 items-center justify-center rounded-full"'),
     'Collapsed compact disclosure chevrons must use the Figma 32px visual container',
   );
   assert.equal(

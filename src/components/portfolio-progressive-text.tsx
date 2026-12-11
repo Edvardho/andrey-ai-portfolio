@@ -65,7 +65,7 @@ function renderInlineSegments(text: string): ReactNode {
     return (
       <span
         key={`${segment.text}-${index}`}
-        className="font-semibold tracking-[-0.015em] text-[#202129]"
+        className="font-semibold tracking-[-0.015em] text-foreground"
       >
         {segment.text}
       </span>

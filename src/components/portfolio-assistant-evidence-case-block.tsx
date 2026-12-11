@@ -22,8 +22,8 @@ export function PortfolioAssistantEvidenceCaseBlock({
   return (
     <section className="space-y-4">
       <div className="space-y-3">
-        <h3 className="text-[22px] font-semibold leading-[1.3] text-[#11110f]">{block.title}</h3>
-        <div className="space-y-3 text-[16px] leading-[1.8] text-[#4e4740]">
+        <h3 className="text-[22px] font-semibold leading-[1.3] text-foreground">{block.title}</h3>
+        <div className="space-y-3 text-[16px] leading-[1.8] text-copy">
           {block.body.map((paragraph, paragraphIndex) => (
             <p key={paragraph}>
               <PortfolioProgressiveText

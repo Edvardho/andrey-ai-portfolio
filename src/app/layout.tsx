@@ -23,6 +23,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  colorScheme: 'dark',
+  themeColor: '#121212',
 };
 
 export default function RootLayout({
@@ -36,7 +38,7 @@ export default function RootLayout({
       className={`${onest.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-white text-zinc-950">{children}</body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

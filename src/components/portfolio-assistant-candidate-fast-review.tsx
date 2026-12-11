@@ -18,7 +18,7 @@ import { PortfolioAssistantMessageFrame } from './portfolio-assistant-message-fr
 import { PortfolioCaseCollection } from './portfolio-case-collection';
 import { portfolioFocusRing, portfolioPrimaryAction } from './portfolio-interaction-styles';
 
-const BODY_CLASS = 'text-[16px] font-normal leading-[22px] tracking-[0] text-[#202129]';
+const BODY_CLASS = 'text-[16px] font-normal leading-[22px] tracking-[0] text-foreground';
 const MAX_REVEAL_ORDER = 10;
 
 type Props = {
@@ -32,7 +32,7 @@ type Props = {
 function TextSection({ title, body }: { title: string; body: string[] }) {
   return (
     <section className="w-full max-w-[798px] space-y-[10px]">
-      <h4 className="text-[16px] font-semibold leading-[1.45] text-[#202129]">{title}</h4>
+      <h4 className="text-[16px] font-semibold leading-[1.45] text-foreground">{title}</h4>
       <div className={clsx('space-y-3', BODY_CLASS)}>
         {body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -95,7 +95,7 @@ export function PortfolioAssistantCandidateFastReview({
 
   return (
     <PortfolioAssistantMessageFrame showHeader={false} showLeadingBadge={false} chrome="bare">
-      <div className="space-y-8 text-[#202129]">
+      <div className="space-y-8 text-foreground">
         {shouldShowRevealOrder(0) ? (
           <motion.div className="flex items-center" {...getRevealProps(0)}>
             <PortfolioAssistantIdentityHeader />
@@ -122,7 +122,7 @@ export function PortfolioAssistantCandidateFastReview({
 
         {shouldShowRevealOrder(4) ? (
           <motion.section className="w-full max-w-[798px] overflow-visible space-y-[10px]" {...getRevealProps(4)}>
-            <h4 className="text-[16px] font-semibold leading-[22px] text-[#202332]">
+            <h4 className="text-[16px] font-semibold leading-[22px] text-foreground">
               {candidateFastReview.disclosureTitle}
             </h4>
             <div className="space-y-1">
@@ -137,21 +137,21 @@ export function PortfolioAssistantCandidateFastReview({
                     <motion.button
                       type="button"
                       onClick={() => onToggleDisclosure(item.id)}
-                      className="flex h-8 w-full cursor-pointer items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EA2FF] focus-visible:ring-offset-2"
+                      className="flex h-8 w-full cursor-pointer items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                       {...getRevealProps(rowRevealOrder, 4)}
                     >
                       <div className="flex min-w-0 flex-1 items-center gap-[10px]">
-                        <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#F1F2FF] text-[12px] font-medium leading-4 text-[#434650]">
+                        <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-surface text-[12px] font-medium leading-4 text-copy">
                           {index + 1}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[16px] leading-6 text-[#202332]">{item.label}</p>
+                          <p className="truncate text-[16px] leading-6 text-foreground">{item.label}</p>
                         </div>
                       </div>
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white">
+                      <div className="flex size-8 shrink-0 items-center justify-center rounded-full">
                         <ChevronDown
                           className={clsx(
-                            'size-4 text-[#7A8090] transition-transform duration-200',
+                            'size-4 text-muted transition-transform duration-200',
                             expanded && 'rotate-180',
                           )}
                           strokeWidth={1.8}
@@ -165,8 +165,8 @@ export function PortfolioAssistantCandidateFastReview({
                         {...getRevealProps(expandedContentRevealOrder, 6)}
                       >
                         <div className="space-y-3">
-                          <div className="h-px w-full bg-[#E7EAF2]" />
-                          <p className="text-[14px] leading-5 text-[#202129]">{item.body}</p>
+                          <div className="h-px w-full bg-stroke" />
+                          <p className="text-[14px] leading-5 text-foreground">{item.body}</p>
                         </div>
                         {item.layoutType !== 'text_only' && item.cards?.length ? (
                           <PortfolioCaseCollection

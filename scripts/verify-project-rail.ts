@@ -6,7 +6,7 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   try {
     for (const reducedMotion of ['no-preference', 'reduce'] as const) {
-      for (const width of [375, 768, 1024, 1280, 1428, 1440, 1441, 1600, 1920, 2048]) {
+      for (const width of [375, 768, 1024, 1200, 1215, 1280, 1428, 1440, 1441, 1600, 1920, 2048]) {
         const page = await browser.newPage({ viewport: { width, height: 1200 }, reducedMotion });
         try {
           await page.goto(process.env.PROJECT_RAIL_URL ?? 'http://127.0.0.1:3000');
@@ -20,16 +20,21 @@ async function main() {
           const fanTransforms = () => page.locator('.portfolio-landing-project-card-wrap')
             .evaluateAll((cards) => cards.map((card) => getComputedStyle(card).transform));
           const collapsedTransforms = await fanTransforms();
-          const controls = page.locator('.portfolio-landing-project-controls');
+          const hasFan = width >= 1200 && reducedMotion === 'no-preference';
+          assert.equal(await page.getByRole('button', { name: /Прокрутить проекты/ }).count(), 0);
+          if (hasFan) {
+            assert.ok(collapsedTransforms.every((value) => value !== 'none'));
+            assert.ok(collapsed.first >= 0 && collapsed.last <= width, `${width}px: all cards fit in the fan`);
+          } else {
+            assert.ok(collapsedTransforms.every((value) => value === 'none'));
+          }
           await page.getByRole('heading', { name: 'Кейсы', exact: true }).hover();
           await page.waitForTimeout(800);
           const expanded = await cardEdges();
-          const hasOverflow = await page.locator('.portfolio-landing-project-rail')
-            .evaluate((rail) => rail.scrollWidth > rail.clientWidth + 1);
-          assert.equal(await controls.isVisible(), width >= 768 && hasOverflow,
-            `${width}px: arrows follow actual expanded-row overflow`);
-          if (width === 1600 && reducedMotion === 'no-preference') {
-            await page.screenshot({ path: '/tmp/portfolio-rail-overflow-controls.png' });
+          if (hasFan) {
+            assert.ok(expanded.last - expanded.first > collapsed.last - collapsed.first + 300,
+              `${width}px: hover opens the overlapping fan into a row`);
+            assert.ok((await fanTransforms()).every((value) => value === 'matrix(1, 0, 0, 1, 0, 0)'));
           }
           if (width >= 1920) {
             assert.ok(Math.abs(expanded.first - (width - expanded.last)) <= 1,
@@ -69,23 +74,12 @@ async function main() {
           const end = await measure();
           assert.ok(end.lastRight <= width - 15 && end.lastRight >= 270,
             `${label}: last card must be fully reachable: ${end.lastRight}`);
-          if (width >= 1280 && await rail.evaluate((element) => element.scrollWidth > element.clientWidth + 1)) {
-            const right = page.getByRole('button', { name: 'Прокрутить проекты вправо' });
-            assert.equal(await right.isDisabled(), true, `${label}: right arrow disabled at end`);
-            await page.getByRole('button', { name: 'Прокрутить проекты влево' }).click();
-            await page.waitForTimeout(500);
-            assert.ok(await rail.evaluate((element) => element.scrollLeft < element.scrollWidth - element.clientWidth - 1),
-              `${label}: left arrow scrolls back`);
-          }
-          if (width >= 1280) {
+          if (hasFan) {
             await page.getByRole('heading', { name: 'Где работал', exact: true }).hover();
             await page.waitForTimeout(800);
             assert.equal(await rail.evaluate((element) => element.scrollLeft), 0, `${label}: fan resets on exit`);
-            if (width >= 1920 && reducedMotion === 'no-preference') {
-              // Larger test text changes rotated bounding boxes, not the fan transforms.
-              assert.deepEqual(await fanTransforms(), collapsedTransforms,
-                `${label}: fan returns to its original transforms`);
-            }
+            assert.deepEqual(await fanTransforms(), collapsedTransforms,
+              `${label}: fan returns to its original transforms`);
           }
           console.log(`project rail OK: ${label}`);
         } finally {
@@ -99,14 +93,15 @@ async function main() {
       await page.goto(process.env.PROJECT_RAIL_URL ?? 'http://127.0.0.1:3000');
       await page.getByRole('heading', { name: 'Кейсы', exact: true }).hover();
       await page.waitForTimeout(800);
-      const controls = page.locator('.portfolio-landing-project-controls');
-      assert.equal(await controls.isVisible(), false);
+      const rail = page.locator('.portfolio-landing-project-rail');
+      const hasOverflow = () => rail.evaluate((element) => element.scrollWidth > element.clientWidth + 1);
+      assert.equal(await hasOverflow(), false);
       await page.setViewportSize({ width: 1600, height: 1200 });
       await page.waitForTimeout(800);
-      assert.equal(await controls.isVisible(), true, 'Resize must reveal controls when row overflows');
+      assert.equal(await hasOverflow(), true, 'Resize must allow scrolling when the row overflows');
       await page.setViewportSize({ width: 1920, height: 1200 });
       await page.waitForTimeout(800);
-      assert.equal(await controls.isVisible(), false, 'Resize must hide controls when row fits');
+      assert.equal(await hasOverflow(), false, 'The row must fit again after widening the viewport');
       console.log('project rail live resize OK');
     } finally { await page.close(); }
   } finally {

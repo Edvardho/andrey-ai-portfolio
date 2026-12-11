@@ -124,15 +124,15 @@ export function PortfolioCaseCollection({
               <div className={compact ? 'space-y-1' : 'space-y-1'}>
                 {card.title ? (
                   <p className={compact
-                    ? 'text-[14px] font-normal leading-5 text-[#202129]'
-                    : 'text-[16px] font-normal leading-[22px] tracking-[0] text-[#202129]'}>
+                    ? 'text-[14px] font-normal leading-5 text-foreground'
+                    : 'text-[16px] font-normal leading-[22px] tracking-[0] text-foreground'}>
                     {card.title}
                   </p>
                 ) : null}
                 {card.description ? (
                   <p className={compact
-                    ? 'text-[12px] leading-[18px] text-[#676767]'
-                    : 'text-[14px] leading-[20px] text-[#676767]'}>{card.description}</p>
+                    ? 'text-[12px] leading-[18px] text-muted'
+                    : 'text-[14px] leading-[20px] text-muted'}>{card.description}</p>
                 ) : null}
               </div>
             ) : null}
@@ -153,7 +153,7 @@ export function PortfolioCaseCollection({
             type="button"
             onClick={() => onOpenArtifact(artifactTarget)}
             className={compact
-              ? 'shrink-0 snap-start cursor-pointer rounded-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EA2FF] focus-visible:ring-offset-2'
+              ? 'shrink-0 snap-start cursor-pointer rounded-[15px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               : 'shrink-0 cursor-pointer rounded-[24px] focus-visible:outline-none'}
           >
             {content}

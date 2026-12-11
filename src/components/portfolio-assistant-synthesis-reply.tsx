@@ -14,7 +14,7 @@ import { portfolioChipSurface, portfolioFocusRing } from './portfolio-interactio
 import { PortfolioProgressiveText } from './portfolio-progressive-text';
 import { PortfolioPromptChip } from './portfolio-prompt-chip';
 
-const ASSISTANT_BODY_TEXT_CLASS = 'text-[16px] font-normal leading-6 tracking-[0] text-[#202129]';
+const ASSISTANT_BODY_TEXT_CLASS = 'text-[16px] font-normal leading-6 tracking-[0] text-foreground';
 
 export function PortfolioAssistantSynthesisReply({
   envelope,
@@ -65,7 +65,7 @@ export function PortfolioAssistantSynthesisReply({
       {leadParagraphs.length ? (
         <motion.div
           className={compact
-            ? 'w-full space-y-3 text-[14px] font-normal leading-5 text-[#202129]'
+            ? 'w-full space-y-3 text-[14px] font-normal leading-5 text-foreground'
             : `w-full max-w-[680px] space-y-3 ${ASSISTANT_BODY_TEXT_CLASS}`}
           initial={progressive ? { opacity: 0, y: getProgressiveReplyBlockTiming(0).translateY } : false}
           animate={{ opacity: 1, y: 0 }}
@@ -100,8 +100,8 @@ export function PortfolioAssistantSynthesisReply({
               }}
             >
               <h3 className={compact
-                ? 'text-[15px] font-semibold leading-[19px] text-[#14161A]'
-                : 'text-[20px] font-bold leading-7 tracking-[-0.015em] text-[#14161A]'}>
+                ? 'text-[15px] font-semibold leading-[19px] text-foreground'
+                : 'text-[20px] font-bold leading-7 tracking-[-0.015em] text-foreground'}>
                 <PortfolioProgressiveText
                   text={block.title}
                   renderMode={textRenderMode}
@@ -109,7 +109,7 @@ export function PortfolioAssistantSynthesisReply({
                 />
               </h3>
               <div className={compact
-                ? 'space-y-2 text-[14px] leading-5 text-[#202129]'
+                ? 'space-y-2 text-[14px] leading-5 text-foreground'
                 : `space-y-2 ${ASSISTANT_BODY_TEXT_CLASS}`}>
                 {block.body.map((paragraph, paragraphIndex) => (
                   <p key={paragraph}>
@@ -132,7 +132,7 @@ export function PortfolioAssistantSynthesisReply({
       {bullets.length ? (
         <motion.ul
           className={compact
-            ? 'flex w-full flex-col gap-2 pl-4 text-[14px] leading-5 text-[#202129]'
+            ? 'flex w-full flex-col gap-2 pl-4 text-[14px] leading-5 text-foreground'
             : `flex w-full max-w-[680px] flex-col gap-2 pl-6 ${ASSISTANT_BODY_TEXT_CLASS}`}
           initial={progressive ? { opacity: 0, y: getProgressiveReplyBlockTiming(bulletTimingIndex).translateY } : false}
           animate={{ opacity: 1, y: 0 }}
@@ -143,7 +143,7 @@ export function PortfolioAssistantSynthesisReply({
         >
           {bullets.map((item, index) => (
             <li key={item} className="flex gap-3">
-              <span className="shrink-0 text-[16px] font-medium leading-6 text-[#202129]">•</span>
+              <span className="shrink-0 text-[16px] font-medium leading-6 text-foreground">•</span>
               <span className="min-w-0">
                 <PortfolioProgressiveText
                   text={item}
@@ -167,7 +167,7 @@ export function PortfolioAssistantSynthesisReply({
               type="button"
               onClick={() => onCta(block.action)}
               className={[
-                'inline-flex shrink-0 cursor-pointer items-center rounded-[999px] border border-[#DEDFE5] bg-white px-[18px] py-[7px] text-[15px] leading-[22px] text-[#5A5E68] transition-colors duration-150',
+                'inline-flex shrink-0 cursor-pointer items-center rounded-[999px] border border-stroke bg-surface px-[18px] py-[7px] text-[15px] leading-[22px] text-copy transition-colors duration-150',
                 portfolioChipSurface,
                 portfolioFocusRing,
               ].join(' ')}
@@ -184,7 +184,7 @@ export function PortfolioAssistantSynthesisReply({
             type="button"
             onClick={onRetryError}
             className={[
-              'inline-flex shrink-0 cursor-pointer items-center rounded-[999px] border border-[#DEDFE5] bg-white px-[18px] py-[7px] text-[15px] leading-[22px] text-[#5A5E68] transition-colors duration-150',
+              'inline-flex shrink-0 cursor-pointer items-center rounded-[999px] border border-stroke bg-surface px-[18px] py-[7px] text-[15px] leading-[22px] text-copy transition-colors duration-150',
               portfolioChipSurface,
               portfolioFocusRing,
             ].join(' ')}

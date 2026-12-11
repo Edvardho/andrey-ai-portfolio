@@ -7,13 +7,13 @@ export function PortfolioAssistantLoadingRow() {
       aria-live="polite"
       aria-label="Ассистент думает"
     >
-      <div className="flex size-7 shrink-0 items-center justify-center rounded-[14px] bg-[#F2F4FF]">
+      <div className="flex size-7 shrink-0 items-center justify-center rounded-[14px] bg-active">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/ui/assistant-mark.svg"
           alt=""
           aria-hidden="true"
-          className="size-[14px]"
+          className="size-[14px] interface-icon"
         />
       </div>
 
@@ -29,11 +29,11 @@ export function PortfolioAssistantLoadingRow() {
         .loading-thinking-word {
           background-image: linear-gradient(
             110deg,
-            #24272e 0%,
-            #24272e 35%,
-            #9da3c7 50%,
-            #24272e 65%,
-            #24272e 100%
+            var(--color-muted) 0%,
+            var(--color-muted) 35%,
+            var(--foreground) 50%,
+            var(--color-muted) 65%,
+            var(--color-muted) 100%
           );
           background-size: 200% 100%;
           background-position: 130% 50%;

@@ -24,7 +24,7 @@ export function PortfolioPreviewSurface({
 
   if (src && !broken) {
     return (
-      <div className={cx('relative overflow-hidden rounded-[24px] border border-[#EBEDF2] bg-[#f6f3ee]', className)}>
+      <div className={cx('relative overflow-hidden rounded-[24px] border border-stroke bg-panel', className)}>
         <PortfolioFadeInImage
           src={src}
           alt={title}
@@ -40,20 +40,20 @@ export function PortfolioPreviewSurface({
   return (
       <div
       className={cx(
-        'overflow-hidden rounded-[24px] border border-[#EBEDF2] bg-[linear-gradient(160deg,#faf8f4_0%,#f0ece6_100%)]',
+        'overflow-hidden rounded-[24px] border border-stroke glass-soft',
         className,
       )}
     >
       <div className="flex h-full flex-col justify-between p-4">
         <div className="flex items-start justify-between gap-3">
-          <span className="rounded-full border border-[#ddd6cb] bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#6b6257]">
+          <span className="rounded-full border border-stroke bg-surface px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
             {badge ?? 'Preview'}
           </span>
-          <div className="h-10 w-10 rounded-2xl border border-white/60 bg-white/60" />
+          <div className="h-10 w-10 rounded-2xl border border-stroke bg-active" />
         </div>
         <div>
-          <div className="text-base font-semibold text-[#191714]">{title}</div>
-          {subtitle ? <div className="mt-2 text-sm leading-6 text-[#6e675d]">{subtitle}</div> : null}
+          <div className="text-base font-semibold text-foreground">{title}</div>
+          {subtitle ? <div className="mt-2 text-sm leading-6 text-muted">{subtitle}</div> : null}
         </div>
       </div>
     </div>

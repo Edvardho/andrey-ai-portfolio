@@ -9,7 +9,7 @@ import { PortfolioFadeInImage } from './portfolio-fade-in-image';
 import { PortfolioMetricRow } from './portfolio-metric-row';
 
 export const PORTFOLIO_CONTEXT_PANEL_BASE_CLASS =
-  'h-full overflow-y-auto overflow-x-hidden bg-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
+  'h-full overflow-y-auto overflow-x-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden';
 
 function getCasePreview(caseId: string | null) {
   if (!caseId) {
@@ -101,7 +101,7 @@ export function PortfolioContextPanel({
       )}
     >
       {contextPanel.headerLabel ? (
-        <div className="text-[15px] font-medium leading-[1.45] text-[#202129]">{contextPanel.headerLabel}</div>
+        <div className="text-[15px] font-medium leading-[1.45] text-foreground">{contextPanel.headerLabel}</div>
       ) : null}
 
       {contextPanel.preview ? (
@@ -110,12 +110,14 @@ export function PortfolioContextPanel({
           style={{ borderRadius: contextPanel.preview.frameRadius ?? 24 }}
         >
           <div
-            className="absolute inset-0"
+            className={clsx(
+              'absolute inset-0',
+              !contextPanel.preview.backgroundColor && 'glass-soft',
+              contextPanel.preview.bordered && 'border border-stroke',
+            )}
             style={{
               borderRadius: contextPanel.preview.frameRadius ?? 24,
               backgroundColor: contextPanel.preview.backgroundColor,
-              backgroundImage: contextPanel.preview.backgroundImage,
-              border: contextPanel.preview.bordered ? '1px solid #EBEDF2' : undefined,
             }}
           />
           <AnimatePresence initial={false} mode="wait">
@@ -158,8 +160,8 @@ export function PortfolioContextPanel({
       )}
 
       <div className="mt-4 flex flex-col gap-2">
-        <div className="text-[18px] font-medium leading-[1.45] text-[#202129]">{contextPanel.title}</div>
-        <div className="text-[15px] leading-[1.45] text-[#30313A]">{contextPanel.subtitle}</div>
+        <div className="text-[18px] font-medium leading-[1.45] text-foreground">{contextPanel.title}</div>
+        <div className="text-[15px] leading-[1.45] text-copy">{contextPanel.subtitle}</div>
       </div>
 
       {contextPanel.tags.length ? (
@@ -169,7 +171,7 @@ export function PortfolioContextPanel({
               {row.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded-[14px] bg-[#F2F4FF] px-3 py-[7px] text-[12px] font-medium leading-[1.45] text-[#50525A]"
+                  className="rounded-[14px] bg-active px-3 py-[7px] text-[12px] font-medium leading-[1.45] text-copy"
                 >
                   {tag}
                 </span>
@@ -181,7 +183,7 @@ export function PortfolioContextPanel({
 
       {contextPanel.metrics?.length ? (
         <div className="mt-4 flex flex-col gap-3">
-          <div className="text-[15px] font-medium leading-[1.45] text-[#202129]">
+          <div className="text-[15px] font-medium leading-[1.45] text-foreground">
             {contextPanel.metricsTitle ?? 'Ключевые метрики'}
           </div>
           {contextPanel.metrics.map((metric) => (
@@ -192,17 +194,17 @@ export function PortfolioContextPanel({
 
       {contextPanel.role ? (
         <div className="mt-4 flex flex-col gap-2">
-          <div className="text-[16px] font-medium leading-[1.45] text-[#202129]">
+          <div className="text-[16px] font-medium leading-[1.45] text-foreground">
             {contextPanel.roleTitle ?? `Моя роль: ${contextPanel.role}`}
           </div>
           {contextPanel.roleDescription ? (
-            <div className="text-[13px] leading-[1.45] text-[#8B8D9B]">{contextPanel.roleDescription}</div>
+            <div className="text-[13px] leading-[1.45] text-muted">{contextPanel.roleDescription}</div>
           ) : null}
         </div>
       ) : null}
 
       {contextPanel.note ? (
-        <div className="mt-4 text-[13px] leading-[1.45] text-[#8B8D9B]">{contextPanel.note}</div>
+        <div className="mt-4 text-[13px] leading-[1.45] text-muted">{contextPanel.note}</div>
       ) : null}
     </aside>
   );

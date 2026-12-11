@@ -19,7 +19,7 @@ const contactOptionIcons: Record<ContactOption['id'], { src?: string; bgClass?: 
     imageClassName: 'absolute inset-0 h-full w-full max-w-none object-cover',
   },
   email: {
-    bgClass: 'bg-[#EEF0F6]',
+    bgClass: 'bg-surface',
   },
 };
 
@@ -62,16 +62,16 @@ function ContactOptionRow({ option }: { option: ContactOption }) {
             className={icon.imageClassName}
           />
         ) : (
-          <Mail className="absolute inset-0 m-auto size-6 text-[#30313A]" strokeWidth={1.8} aria-hidden="true" />
+          <Mail className="absolute inset-0 m-auto size-6 text-copy" strokeWidth={1.8} aria-hidden="true" />
         )}
       </div>
       <div className="min-w-0 flex-1 space-y-1 text-left">
-        <div className="text-[18px] font-semibold leading-6 text-[#202129] max-md:text-[15px] max-md:font-medium max-md:leading-[18px]">
+        <div className="text-[18px] font-semibold leading-6 text-foreground max-md:text-[15px] max-md:font-medium max-md:leading-[18px]">
           {option.label}
         </div>
-        <div className="text-[14px] leading-5 text-[#6E7286] max-md:hidden">{option.helper}</div>
+        <div className="text-[14px] leading-5 text-muted max-md:hidden">{option.helper}</div>
       </div>
-      <div className="flex size-6 shrink-0 items-center justify-center text-[#11110F]">
+      <div className="flex size-6 shrink-0 items-center justify-center text-foreground">
         <ArrowRight className="size-[15px]" strokeWidth={2} />
       </div>
     </a>
@@ -263,7 +263,7 @@ export function PortfolioModalOverlay({
         isContact && 'portfolio-contact-overlay',
         isContact && isClosing && 'is-closing',
         isImage
-          ? 'items-start bg-[rgba(9,11,16,0.74)] pt-[102px] pb-10 max-md:items-stretch max-md:bg-[#0B0C10] max-md:py-0'
+          ? 'items-start bg-[rgba(9,11,16,0.74)] pt-[102px] pb-10 max-md:items-stretch max-md:bg-panel max-md:py-0'
           : 'items-center bg-[rgba(17,15,11,0.68)] py-10 max-md:items-end max-md:bg-[rgba(18,19,26,0.62)] max-md:py-0',
       )}
     >
@@ -274,16 +274,16 @@ export function PortfolioModalOverlay({
           aria-modal="true"
           aria-labelledby="portfolio-contact-modal-title"
           className={cx(
-            'relative z-10 flex w-[min(560px,calc(100vw-48px))] flex-col gap-[18px] rounded-[32px] border border-[#E6EAF3] bg-white p-6',
-            'portfolio-contact-mobile-sheet max-md:w-full max-md:gap-0 max-md:rounded-b-none max-md:rounded-t-[24px] max-md:border-y-0 max-md:border-l-0 max-md:border-r max-md:border-[#EBEDF2] max-md:p-0 max-md:pb-[calc(34px+env(safe-area-inset-bottom))] max-md:shadow-[4px_0px_24px_rgba(0,0,0,0.1)]',
+            'relative z-10 flex w-[min(560px,calc(100vw-48px))] flex-col gap-[18px] rounded-[32px] border border-stroke bg-panel glass-soft p-6',
+            'portfolio-contact-mobile-sheet max-md:w-full max-md:gap-0 max-md:rounded-b-none max-md:rounded-t-[24px] max-md:border-y-0 max-md:border-l-0 max-md:border-r max-md:border-stroke max-md:p-0 max-md:pb-[calc(34px+env(safe-area-inset-bottom))] max-md:shadow-[4px_0px_24px_rgba(0,0,0,0.1)]',
           )}
         >
           <div className="hidden h-5 w-full items-center justify-center pt-2 max-md:flex" aria-hidden="true">
-            <span className="h-1 w-9 rounded-sm bg-[#D9D9D9]" />
+            <span className="h-1 w-9 rounded-sm bg-subtle" />
           </div>
           <div className="flex w-full items-start gap-3 max-md:gap-6 max-md:px-4 max-md:pb-4 max-md:pt-3">
             <div className="order-2 w-[448px] min-w-0 max-md:order-none max-md:flex-1">
-              <div id="portfolio-contact-modal-title" className="text-[22px] font-bold leading-[1.2] text-[#1F2129] max-md:text-[16px] max-md:leading-[normal]">
+              <div id="portfolio-contact-modal-title" className="text-[22px] font-bold leading-[1.2] text-foreground max-md:text-[16px] max-md:leading-[normal]">
                 {modal.title}
               </div>
             </div>
@@ -291,7 +291,7 @@ export function PortfolioModalOverlay({
               type="button"
               onClick={requestClose}
               className={cx(
-                'order-3 flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-[34px] border text-[#202129] transition-colors duration-150 max-md:order-[-1] max-md:size-11 max-md:p-[14px]',
+                'order-3 flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-[34px] border text-foreground transition-colors duration-150 max-md:order-[-1] max-md:size-11 max-md:p-[14px]',
                 portfolioSoftSurfaceBorder,
                 portfolioFocusRing,
               )}
@@ -316,7 +316,7 @@ export function PortfolioModalOverlay({
             className="relative z-10 hidden max-w-[calc(100vw-48px)] items-start gap-4 md:flex"
           >
             <div className="flex w-[min(1280px,calc(100vw-188px))] shrink-0 flex-col gap-2">
-              <div className="h-[min(790px,calc(100dvh-172px))] w-full overflow-hidden rounded-[24px] bg-[#D1D7E3] shadow-[0px_24px_60px_rgba(0,0,0,0.16)]">
+              <div className="h-[min(790px,calc(100dvh-172px))] w-full overflow-hidden rounded-[24px] bg-media shadow-[0px_24px_60px_rgba(0,0,0,0.16)]">
                 <div
                   className={cx('relative h-full w-full', !reduceMotion && 'transition-transform duration-200 ease-out')}
                   style={{ transform: `scale(${imageScale})` }}
@@ -330,7 +330,7 @@ export function PortfolioModalOverlay({
                       className="block object-contain"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-[14px] font-medium leading-5 text-[#8F95A7]">
+                    <div className="flex h-full items-center justify-center text-[14px] font-medium leading-5 text-subtle">
                       Artifact preview
                     </div>
                   )}
@@ -349,9 +349,9 @@ export function PortfolioModalOverlay({
                 )}
                 aria-label="Закрыть"
               >
-                <X className="size-6 text-[#202129]" strokeWidth={1.8} />
+                <X className="size-6 text-foreground" strokeWidth={1.8} />
               </button>
-              <div className="flex flex-col items-center gap-1 rounded-full border border-white/20 bg-[#171920]/85 p-1 text-white shadow-lg">
+              <div className="flex flex-col items-center gap-1 rounded-full border border-white/20 bg-background/85 p-1 text-white shadow-lg">
                 <button type="button" onClick={() => zoomImage('in')} disabled={imageScale >= MOBILE_IMAGE_MAX_SCALE} className={cx('flex size-11 items-center justify-center rounded-full hover:bg-white/10 disabled:text-white/30', portfolioFocusRing)} aria-label="Увеличить изображение">
                   <Plus className="size-5" strokeWidth={1.8} aria-hidden="true" />
                 </button>
@@ -362,21 +362,21 @@ export function PortfolioModalOverlay({
                   <Minus className="size-5" strokeWidth={1.8} aria-hidden="true" />
                 </button>
               </div>
-              <span className="rounded-full bg-[#171920]/85 px-2.5 py-1 text-[12px] font-medium text-white" aria-live="polite">{Math.round(imageScale * 100)}%</span>
+              <span className="rounded-full bg-background/85 px-2.5 py-1 text-[12px] font-medium text-white" aria-live="polite">{Math.round(imageScale * 100)}%</span>
             </div>
           </div>
           <div
             role="dialog"
             aria-modal="true"
             aria-label={`Просмотр изображения: ${modal.title}`}
-            className="relative z-10 flex min-h-0 w-full flex-col bg-[#0B0C10] pb-[max(8px,env(safe-area-inset-bottom))] pt-[max(34px,env(safe-area-inset-top))] md:hidden"
+            className="relative z-10 flex min-h-0 w-full flex-col bg-panel pb-[max(8px,env(safe-area-inset-bottom))] pt-[max(34px,env(safe-area-inset-top))] md:hidden"
           >
             <div className="flex h-12 shrink-0 items-center px-4">
               <button
                 type="button"
                 onClick={requestClose}
                 className={cx(
-                  'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#EBEDF2] bg-white text-[#202129]',
+                  'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-stroke bg-surface text-foreground',
                   portfolioFocusRing,
                 )}
                 aria-label="Закрыть"
@@ -418,13 +418,13 @@ export function PortfolioModalOverlay({
                     className="pointer-events-none object-cover"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-[14px] font-medium leading-5 text-[#8F95A7]">
+                  <div className="flex h-full items-center justify-center text-[14px] font-medium leading-5 text-subtle">
                     Artifact preview
                   </div>
                 )}
               </div>
             </div>
-            <div className="shrink-0 border-t border-white/10 bg-[#0B0C10] px-4 pb-2 pt-3 text-white">
+            <div className="shrink-0 border-t border-white/10 bg-panel px-4 pb-2 pt-3 text-white">
               <div className="flex items-center gap-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13px] font-medium leading-[18px]">{modal.title}</p>

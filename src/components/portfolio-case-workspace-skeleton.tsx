@@ -11,7 +11,7 @@ function SkeletonBlock({
 }: {
   className: string;
 }) {
-  return <div className={`animate-pulse rounded-[18px] bg-[#EEF1F8] ${className}`} aria-hidden="true" />;
+  return <div className={`animate-pulse rounded-[18px] bg-active ${className}`} aria-hidden="true" />;
 }
 
 export function PortfolioCaseWorkspaceSkeleton({
@@ -23,7 +23,7 @@ export function PortfolioCaseWorkspaceSkeleton({
     return (
       <div className="h-full min-h-0 overflow-hidden">
         <div className="mx-auto w-full max-w-[720px] space-y-6 px-4 pt-5 sm:px-6 md:px-12">
-          <div className="ml-auto w-[280px] rounded-[20px] bg-white px-4 py-4 shadow-[0_8px_30px_rgba(32,33,41,0.06)]">
+          <div className="ml-auto w-[280px] rounded-[20px] glass-soft px-4 py-4 shadow-[0_8px_30px_rgba(32,33,41,0.06)]">
             <div className="space-y-2.5">
               <SkeletonBlock className="h-4 w-full rounded-[8px]" />
               <SkeletonBlock className="h-4 w-[88%] rounded-[8px]" />
@@ -57,7 +57,7 @@ export function PortfolioCaseWorkspaceSkeleton({
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex-1 overflow-y-auto pt-6">
         <div className="space-y-7 px-6">
-          <div className="w-full max-w-[798px] rounded-[28px] bg-white px-5 py-5">
+          <div className="w-full max-w-[798px] rounded-[28px] glass px-5 py-5">
             <div className="flex items-start gap-5">
               <SkeletonBlock className="h-[112px] w-[112px] shrink-0 rounded-[24px]" />
               <div className="min-w-0 flex-1 space-y-4 pt-1">

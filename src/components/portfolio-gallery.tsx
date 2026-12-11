@@ -25,7 +25,7 @@ export function PortfolioGallery({
             key={item.id}
             type="button"
             onClick={() => onOpenArtifact({ artifactId: item.artifactId, caseId: caseId ?? undefined })}
-            className="cursor-pointer rounded-[28px] border border-[#e8e2d8] bg-white p-4 text-left shadow-[0_10px_28px_rgba(34,28,20,0.04)] transition hover:border-[#d7cdbe] hover:shadow-[0_16px_36px_rgba(34,28,20,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EA2FF] focus-visible:ring-offset-2"
+            className="cursor-pointer rounded-[28px] border border-stroke glass-soft p-4 text-left shadow-[0_10px_28px_rgba(34,28,20,0.04)] transition hover:border-stroke-strong hover:shadow-[0_16px_36px_rgba(34,28,20,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <PortfolioPreviewSurface
               src={artifact?.imageUrl}
@@ -34,8 +34,8 @@ export function PortfolioGallery({
               badge={artifact?.sourceLabel ?? 'Artifact'}
               className="aspect-[1.05/1] h-auto w-full"
             />
-            <div className="mt-4 text-[17px] font-semibold leading-6 text-[#1b1915]">{item.title}</div>
-            <div className="mt-2 text-[15px] leading-7 text-[#6b645a]">{item.description}</div>
+            <div className="mt-4 text-[17px] font-semibold leading-6 text-foreground">{item.title}</div>
+            <div className="mt-2 text-[15px] leading-7 text-muted">{item.description}</div>
           </button>
         );
       })}

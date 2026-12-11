@@ -41,7 +41,7 @@ export function PortfolioComposer({
     <form
       onSubmit={onSubmit}
       className={[
-        'relative flex w-full items-center overflow-hidden border border-[#D9DADF] bg-white shadow-[0px_6px_16px_rgba(0,0,0,0.05)]',
+        'relative flex w-full items-center overflow-hidden border border-stroke glass shadow-[0px_6px_16px_rgba(0,0,0,0.2)]',
         compact
           ? 'min-h-14 rounded-[28px] py-1.5 pl-3 pr-1.5'
           : 'min-h-[62px] rounded-[32px] py-[10px] pl-7 pr-[10px]',
@@ -59,7 +59,7 @@ export function PortfolioComposer({
           rows={1}
           placeholder={placeholder}
           className={[
-            'block w-full resize-none border-0 bg-transparent p-0 font-normal text-[#202129] outline-none placeholder:text-[#A2A5AE] disabled:cursor-not-allowed disabled:text-[#9EA3B1]',
+            'block w-full resize-none border-0 bg-transparent p-0 font-normal text-foreground outline-none placeholder:text-subtle disabled:cursor-not-allowed disabled:text-muted',
             compact
               ? 'min-h-5 text-[14px] leading-5'
               : 'min-h-[24px] text-[17px] leading-6',
@@ -71,17 +71,17 @@ export function PortfolioComposer({
         type="submit"
         disabled={isSubmitDisabled}
         className={[
-          'absolute flex shrink-0 items-center justify-center rounded-[999px] text-white transition-colors duration-150',
+          'absolute flex shrink-0 items-center justify-center rounded-[999px] transition-colors duration-150',
           compact ? 'bottom-1.5 right-1.5 size-11' : 'bottom-[9px] right-[9px] size-11',
           portfolioFocusRing,
           isSubmitDisabled
-            ? 'cursor-not-allowed bg-[#A6A6A6]'
-            : 'cursor-pointer bg-[#1A1C22] hover:bg-[#242832]',
+            ? 'cursor-not-allowed bg-disabled text-white'
+            : 'cursor-pointer bg-action text-action-ink hover:bg-action-hover',
         ].join(' ')}
         aria-label="Отправить"
       >
         <span className="flex size-[20px] items-center justify-center">
-          <ArrowUp className="size-[20px] text-white" strokeWidth={2.2} />
+          <ArrowUp className="size-[20px]" strokeWidth={2.2} />
         </span>
       </button>
     </form>

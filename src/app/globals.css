@@ -1,15 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #111827;
+  color-scheme: dark;
+  --background: #080808;
+  --foreground: #f1f1f1;
+  --portfolio-page: linear-gradient(160deg, #121212, #0c0c0c 59%, var(--background));
+  --portfolio-glass: linear-gradient(145deg, rgb(255 255 255 / 14%), rgb(255 255 255 / 3.4%));
+  --portfolio-glass-soft: linear-gradient(163deg, rgb(255 255 255 / 8.3%), rgb(255 255 255 / 2.7%));
+  --portfolio-stroke: rgb(255 255 255 / 13.5%);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-copy: #dedede;
+  --color-muted: #b6b6b6;
+  --color-subtle: #a4a4a4;
+  --color-panel: #181818;
+  --color-media: #252525;
+  --color-chrome: rgb(18 18 18 / 94%);
+  --color-surface: rgb(255 255 255 / 6%);
+  --color-hover: rgb(255 255 255 / 11%);
+  --color-active: rgb(255 255 255 / 15%);
+  --color-stroke: var(--portfolio-stroke);
+  --color-stroke-strong: rgb(255 255 255 / 21%);
+  --color-focus: #d1d1d1;
+  --color-action: #f1f1f1;
+  --color-action-hover: #dcdcdc;
+  --color-action-ink: #171717;
+  --color-disabled: #a6a6a6;
+  --color-caution: #f2cb85;
+  --color-caution-stroke: rgb(242 203 133 / 28%);
+  --color-danger: #ffb1aa;
+  --color-danger-stroke: rgb(255 177 170 / 28%);
+  --color-danger-surface: rgb(255 124 113 / 9%);
   --font-sans: var(--font-onest);
   --font-mono: var(--font-geist-mono);
+}
+
+@utility portfolio-page {
+  background: var(--portfolio-page);
+}
+
+@utility glass {
+  background-image: var(--portfolio-glass);
+}
+
+@utility glass-soft {
+  background-image: var(--portfolio-glass-soft);
+}
+
+@utility interface-icon {
+  filter: brightness(0) invert(0.86);
 }
 
 html,
@@ -88,6 +130,14 @@ textarea {
   width: min(1124px, calc(100vw - clamp(48px, 8vw, 96px)));
 }
 
+.portfolio-landing-content {
+  --portfolio-landing-heading-gap: 16px;
+}
+
+.portfolio-landing-experience-rail {
+  margin-top: var(--portfolio-landing-heading-gap);
+}
+
 .portfolio-landing-mobile-contact {
   display: none;
 }
@@ -130,7 +180,7 @@ textarea {
   display: flex;
   width: max-content;
   gap: 24px;
-  padding: 4px 2px 18px;
+  padding: var(--portfolio-landing-heading-gap) 2px 18px;
 }
 
 .portfolio-landing-project-card-wrap {
@@ -149,42 +199,9 @@ textarea {
 
   .portfolio-landing-project-track {
     /* A horizontal scroller also clips vertically: reserve room for shadows. */
-    padding: 32px 0 40px;
+    padding-inline: 0;
+    padding-bottom: 40px;
   }
-}
-
-.portfolio-landing-arrow {
-  display: inline-flex;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #ececf0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.95);
-  color: #5f6474;
-  transition: background-color 150ms ease, border-color 150ms ease, opacity 150ms ease;
-}
-
-.portfolio-landing-arrow:hover:not(:disabled) {
-  border-color: #d7dbe5;
-  background: #fafbff;
-}
-
-.portfolio-landing-arrow:disabled {
-  cursor: default;
-  opacity: 0.36;
-}
-
-.portfolio-landing-project-controls {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.portfolio-landing-projects.has-overflow .portfolio-landing-project-controls {
-  visibility: visible;
-  pointer-events: auto;
 }
 
 .portfolio-compact-workspace {
@@ -217,30 +234,49 @@ textarea {
   .portfolio-landing-tags-group[aria-hidden='true'] {
     display: none;
   }
+}
 
+@media (min-width: 1200px) {
   .portfolio-landing-project-rail {
     --project-row-width: calc(var(--project-count) * 270px + (var(--project-count) - 1) * 24px);
     --project-expanded-gutter: max(24px, (100vw - var(--project-row-width)) / 2);
-    overflow: visible;
-    transition: padding-inline 700ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .portfolio-landing-projects.is-expanded .portfolio-landing-project-rail {
-    /* Keep the open row centered: outer cards travel in opposite directions. */
     padding-inline: var(--project-expanded-gutter);
     scroll-padding-inline: var(--project-expanded-gutter);
   }
 
   .portfolio-landing-project-track {
-    width: max-content;
     min-width: 100%;
-    justify-content: flex-start;
-    gap: 24px;
+  }
+}
+
+@media (min-width: 1200px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio-landing-project-rail {
+    /* Keep the tilted first card and the last card within the viewport. */
+    --project-fan-gutter: max(116px, var(--project-rail-gutter));
+    --project-fan-overlap: max(110px, (var(--project-fan-gutter) + var(--project-row-width) - 55px + 24px - 100vw) / max(1, var(--project-count) - 1));
+    overflow: visible;
+    padding-inline: var(--project-fan-gutter);
+    transition: padding-inline 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .portfolio-landing-projects.is-expanded .portfolio-landing-project-rail {
+    padding-inline: var(--project-expanded-gutter);
+    scroll-padding-inline: var(--project-expanded-gutter);
+  }
+
+  .portfolio-landing-project-track {
+    /* The leading card's rotation raises its top edge by about 14px. */
+    padding-top: calc(var(--portfolio-landing-heading-gap) + 14px);
+    transition: padding-top 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .portfolio-landing-projects.is-expanded .portfolio-landing-project-track {
+    padding-top: var(--portfolio-landing-heading-gap);
   }
 
   .portfolio-landing-project-card-wrap {
     z-index: calc(10 - var(--project-index));
-    transform: translateX(var(--project-fan-offset)) rotate(var(--project-rotation));
+    transform: translateX(calc(-55px - var(--project-index) * var(--project-fan-overlap))) rotate(var(--project-rotation));
     transform-origin: center bottom;
     transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -271,23 +307,6 @@ textarea {
 
   .portfolio-landing-tags-group[aria-hidden='true'] {
     display: none;
-  }
-
-  .portfolio-landing-project-card-wrap {
-    transition: none;
-  }
-
-  @media (min-width: 1280px) {
-    .portfolio-landing-project-rail {
-      overflow-x: auto;
-      padding-inline: var(--project-expanded-gutter);
-      scroll-padding-inline: var(--project-expanded-gutter);
-      transition: none;
-    }
-
-    .portfolio-landing-project-card-wrap {
-      transform: translateX(0) rotate(0deg);
-    }
   }
 }
 
@@ -394,6 +413,7 @@ textarea {
   }
 
   .portfolio-landing-content {
+    --portfolio-landing-heading-gap: 20px;
     padding-top: 8px;
     padding-bottom: 0;
   }
@@ -466,7 +486,6 @@ textarea {
 
   .portfolio-landing-experience > ol {
     display: flex;
-    margin-top: 20px;
     width: 100vw;
     margin-left: -16px;
     padding-left: 16px;
@@ -505,20 +524,16 @@ textarea {
   }
 
   .portfolio-landing-experience-item > div > span:first-child {
-    background: #dadce2;
+    background: var(--color-subtle);
   }
 
   .portfolio-landing-experience-item:first-child > div > span:first-child {
-    background: #11131a;
+    background: var(--foreground);
   }
 
   .portfolio-landing-projects {
     margin-top: 16px;
     padding-bottom: 0;
-  }
-
-  .portfolio-landing-project-controls {
-    display: none;
   }
 
   .portfolio-landing-project-rail {

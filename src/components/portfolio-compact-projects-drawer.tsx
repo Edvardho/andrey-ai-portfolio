@@ -80,7 +80,7 @@ export function PortfolioCompactProjectsDrawer({
       <motion.button
         type="button"
         aria-label="Закрыть список проектов"
-        className="portfolio-compact-drawer-backdrop absolute inset-0 cursor-default bg-[rgba(23,25,32,0.56)]"
+        className="portfolio-compact-drawer-backdrop absolute inset-0 cursor-default bg-black/65"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -92,17 +92,17 @@ export function PortfolioCompactProjectsDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Мои проекты"
-        className="portfolio-compact-drawer relative grid h-full w-[calc(100vw-52px)] max-w-[360px] grid-rows-[76px_minmax(0,1fr)_auto] overflow-hidden rounded-r-[32px] border-r border-[#EBEDF2] bg-white shadow-[4px_0_24px_rgba(0,0,0,0.1)]"
+        className="portfolio-compact-drawer relative grid h-full w-[calc(100vw-52px)] max-w-[360px] grid-rows-[76px_minmax(0,1fr)_auto] overflow-hidden rounded-r-[32px] border-r border-stroke bg-panel shadow-[4px_0_24px_rgba(0,0,0,0.1)]"
         initial={{ x: '-100%' }}
         animate={{ x: 0 }}
         exit={{ x: '-100%' }}
         transition={{ duration: reduceMotion ? 0 : DRAWER_SLIDE_DURATION, ease: DRAWER_EASING }}
       >
-        <div className="flex items-center border-b border-[#EBEDF2] px-4">
+        <div className="flex items-center border-b border-stroke px-4">
           <button
             type="button"
             onClick={onHomeClick}
-            className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 py-2 pr-3 text-left text-[14px] font-medium leading-5 text-[#5E606A] ${portfolioFocusRing}`}
+            className={`flex min-h-11 min-w-0 flex-1 items-center gap-2 py-2 pr-3 text-left text-[14px] font-medium leading-5 text-copy ${portfolioFocusRing}`}
           >
             <ArrowLeft className="size-4 shrink-0" strokeWidth={1.8} />
             На главную
@@ -112,7 +112,7 @@ export function PortfolioCompactProjectsDrawer({
             type="button"
             onClick={onClose}
             aria-label="Закрыть"
-            className={`flex size-11 items-center justify-center rounded-full border border-[#EBEDF2] bg-white text-[#202129] ${portfolioFocusRing}`}
+            className={`flex size-11 items-center justify-center rounded-full border border-stroke bg-surface text-foreground ${portfolioFocusRing}`}
           >
             <X className="size-6" strokeWidth={1.8} />
           </button>
@@ -131,12 +131,12 @@ export function PortfolioCompactProjectsDrawer({
                   className={[
                     'flex min-h-[80px] w-full items-center gap-3 rounded-[18px] border p-3 text-left transition-colors duration-150',
                     active
-                      ? 'border-transparent bg-[#EFF1FB]'
-                      : 'border-[#EBEDF2] bg-white hover:bg-[#FAFBFF]',
+                      ? 'border-transparent bg-active'
+                      : 'border-stroke bg-surface hover:bg-hover',
                     portfolioFocusRing,
                   ].join(' ')}
                 >
-                  <span className={`relative size-14 shrink-0 overflow-hidden rounded-2xl border ${active ? 'border-[#D1D7E3]' : 'border-[#EBEDF2]'} bg-[#D1D7E3]`}>
+                  <span className={`relative size-14 shrink-0 overflow-hidden rounded-2xl border ${active ? 'border-stroke-strong' : 'border-stroke'} bg-media`}>
                     <Image
                       src={item.thumbnailSrc}
                       alt=""
@@ -147,10 +147,10 @@ export function PortfolioCompactProjectsDrawer({
                     />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-medium leading-[18px] text-[#202129]">
+                    <span className="block text-[15px] font-medium leading-[18px] text-foreground">
                       {item.label}
                     </span>
-                    <span className="mt-1 block text-[13px] leading-[18px] text-[#5E606A]">
+                    <span className="mt-1 block text-[13px] leading-[18px] text-copy">
                       {item.subtitle}
                     </span>
                   </span>
@@ -160,18 +160,18 @@ export function PortfolioCompactProjectsDrawer({
           </div>
         </div>
 
-        <div className="flex gap-3 border-t border-[#EBEDF2] bg-white px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-4">
+        <div className="flex gap-3 border-t border-stroke bg-panel px-4 pb-[calc(16px+env(safe-area-inset-bottom))] pt-4">
           <a
             href="/cv/andrey-makarevich-product-designer.pdf"
             download
-            className={`flex h-[50px] shrink-0 items-center rounded-full bg-[#ECECF1] px-[18px] text-[15px] font-medium text-[#202129] transition-colors hover:bg-[#E2E3E9] ${portfolioFocusRing}`}
+            className={`flex h-[50px] shrink-0 items-center rounded-full bg-surface px-[18px] text-[15px] font-medium text-foreground transition-colors hover:bg-hover ${portfolioFocusRing}`}
           >
             Скачать CV
           </a>
           <button
             type="button"
             onClick={onContactClick}
-            className={`h-[50px] min-w-0 flex-1 rounded-full bg-[#1A1C22] px-[18px] text-[15px] font-medium text-white transition-colors hover:bg-[#30333D] ${portfolioFocusRing}`}
+            className={`h-[50px] min-w-0 flex-1 rounded-full bg-action px-[18px] text-[15px] font-medium text-action-ink transition-colors hover:bg-action-hover ${portfolioFocusRing}`}
           >
             Написать мне
           </button>

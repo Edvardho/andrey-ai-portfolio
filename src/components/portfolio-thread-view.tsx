@@ -889,7 +889,7 @@ export const PortfolioThreadView = forwardRef<PortfolioThreadViewHandle, Portfol
             : 'space-y-7 px-6 pb-6'}
         >
           {!items.length && !loading && !error ? (
-            <div className="w-full max-w-[798px] rounded-[24px] border border-[#EBEDF2] bg-[#FCFDFF] px-5 py-4 text-[15px] leading-6 text-[#5E606A]">
+            <div className="w-full max-w-[798px] rounded-[24px] border border-stroke bg-surface px-5 py-4 text-[15px] leading-6 text-copy">
               Задайте вопрос ассистенту или выберите кейс слева.
             </div>
           ) : null}
@@ -944,10 +944,10 @@ export const PortfolioThreadView = forwardRef<PortfolioThreadViewHandle, Portfol
               initial={animateThreadStart ? { opacity: 0, y: 20 } : false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.24, ease: THREAD_EASE }}
-              className="w-full max-w-[798px] rounded-[24px] border border-[#F0D5D2] bg-[#FFF7F6] px-5 py-4 text-[#832B22]"
+              className="w-full max-w-[798px] rounded-[24px] border border-danger-stroke bg-danger-surface px-5 py-4 text-danger"
             >
               <p className="text-[15px] font-medium leading-5">Не получилось получить ответ</p>
-              <p className="mt-1 text-[14px] leading-5 text-[#9A4A42]">{error}</p>
+              <p className="mt-1 text-[14px] leading-5 text-danger">{error}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {canRetryError ? (
                   <button
@@ -965,7 +965,7 @@ export const PortfolioThreadView = forwardRef<PortfolioThreadViewHandle, Portfol
                 <button
                   type="button"
                   onClick={onClearError}
-                  className="h-8 cursor-pointer rounded-full border border-[#F0D5D2] bg-white px-4 text-[13px] font-medium leading-5 text-[#832B22] transition hover:bg-[#FFF1F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8EA2FF] focus-visible:ring-offset-2"
+                  className="h-8 cursor-pointer rounded-full border border-danger-stroke bg-surface px-4 text-[13px] font-medium leading-5 text-danger transition hover:bg-danger-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 >
                   Очистить ошибку
                 </button>
@@ -988,7 +988,7 @@ export const PortfolioThreadView = forwardRef<PortfolioThreadViewHandle, Portfol
             transition={{ duration: 0.18, ease: WORKSPACE_EASE }}
             onClick={handleJumpToLatest}
             className={[
-              'absolute bottom-5 left-1/2 z-10 flex size-[56px] -translate-x-1/2 cursor-pointer items-center justify-center rounded-full text-[#11110F] shadow-[0px_12px_24px_rgba(17,15,11,0.14)] transition-colors duration-150',
+              'absolute bottom-5 left-1/2 z-10 flex size-[56px] -translate-x-1/2 cursor-pointer items-center justify-center rounded-full text-foreground shadow-[0px_12px_24px_rgba(17,15,11,0.14)] transition-colors duration-150',
               portfolioSoftSurfaceBorder,
               portfolioFocusRing,
             ].join(' ')}

@@ -1778,8 +1778,8 @@ export function PortfolioShell() {
 
       {showChatStage ? (
         workspaceLayoutMode === null ? (
-          <div className="fixed inset-0 flex h-[100dvh] items-center justify-center bg-white" aria-label="Загрузка портфолио">
-            <div className="size-12 animate-pulse rounded-2xl bg-[#EEF1F8]" aria-hidden="true" />
+          <div className="fixed inset-0 flex h-[100dvh] items-center justify-center portfolio-page" aria-label="Загрузка портфолио">
+            <div className="size-12 animate-pulse rounded-2xl bg-active" aria-hidden="true" />
           </div>
         ) : workspaceLayoutMode === 'compact' ? (
           <PortfolioCompactWorkspace
@@ -1816,9 +1816,9 @@ export function PortfolioShell() {
             onReplyFocusHandled={handleReplyFocusHandled}
           />
         ) : (
-          <div className="portfolio-desktop-stage h-screen overflow-hidden bg-white">
-            <div className="flex h-full w-full justify-center overflow-hidden bg-white">
-              <div className="portfolio-desktop-frame flex h-full flex-col overflow-hidden bg-white">
+          <div className="portfolio-desktop-stage h-screen overflow-hidden portfolio-page">
+            <div className="flex h-full w-full justify-center overflow-hidden">
+              <div className="portfolio-desktop-frame flex h-full flex-col overflow-hidden">
                 <PortfolioDesktopHeader
                   onContactClick={(source) => handleCta({ type: 'open_contact_modal', source })}
                   onHomeClick={handleHomeClick}

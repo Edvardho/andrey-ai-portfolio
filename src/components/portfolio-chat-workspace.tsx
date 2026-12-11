@@ -178,7 +178,7 @@ export function PortfolioChatWorkspace({
 
   return (
     <motion.div
-      className="absolute inset-0 overflow-hidden bg-white"
+      className="absolute inset-0 overflow-hidden"
       initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -205,7 +205,7 @@ export function PortfolioChatWorkspace({
           />
         </motion.div>
 
-        <div className="bg-[#EBEDF2]" aria-hidden="true" />
+        <div className="bg-stroke" aria-hidden="true" />
 
         <motion.div
           className="relative flex min-h-0 flex-col"
@@ -219,7 +219,7 @@ export function PortfolioChatWorkspace({
                 type="button"
                 onClick={() => setContextDrawerContextId(currentThread.contextId)}
                 className={[
-                  'flex h-9 cursor-pointer items-center rounded-full border px-4 text-[14px] font-medium leading-5 text-[#202129] shadow-[0px_6px_14px_rgba(17,19,26,0.06)] transition-colors duration-150',
+                  'flex h-9 cursor-pointer items-center rounded-full border px-4 text-[14px] font-medium leading-5 text-foreground shadow-[0px_6px_14px_rgba(17,19,26,0.06)] transition-colors duration-150',
                   portfolioSoftSurfaceBorder,
                   portfolioFocusRing,
                 ].join(' ')}
@@ -284,11 +284,11 @@ export function PortfolioChatWorkspace({
           </div>
 
           <motion.div
-            className="relative z-10 flex w-full shrink-0 flex-col items-center gap-2 bg-white px-6 pb-4 pt-4"
+            className="relative z-10 flex w-full shrink-0 flex-col items-center gap-2 bg-background px-6 pb-4 pt-4"
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 -top-10 h-10 bg-gradient-to-b from-white/0 to-white"
+              className="pointer-events-none absolute inset-x-0 -top-10 h-10 bg-gradient-to-b from-transparent to-background"
             />
             <motion.div
               className="relative z-[1] w-full"
@@ -304,14 +304,14 @@ export function PortfolioChatWorkspace({
               />
             </motion.div>
             {hasGeneratedAssistantReply ? (
-              <p className="relative z-[1] text-center text-[14px] font-normal leading-[1.45] text-[#909090]">
+              <p className="relative z-[1] text-center text-[14px] font-normal leading-[1.45] text-subtle">
                 Ответы ассистента основаны на материалах портфолио и могут содержать неточности
               </p>
             ) : null}
           </motion.div>
         </motion.div>
 
-        <div className="portfolio-wide-context-divider bg-[#EBEDF2]" aria-hidden="true" />
+        <div className="portfolio-wide-context-divider bg-stroke" aria-hidden="true" />
 
         <div className="portfolio-context-column relative flex min-h-0 flex-col px-6 pt-6 pb-6">
           <AnimatePresence initial={false} mode="wait">
@@ -359,7 +359,7 @@ export function PortfolioChatWorkspace({
           <motion.aside
             role="dialog"
             aria-label="Контекст проекта"
-            className="pointer-events-auto absolute inset-y-0 right-0 w-[304px] overflow-y-auto bg-white shadow-[0px_18px_48px_rgba(17,19,26,0.14)]"
+            className="pointer-events-auto absolute inset-y-0 right-0 w-[304px] overflow-y-auto bg-panel shadow-[0px_18px_48px_rgba(17,19,26,0.14)]"
             initial={{ opacity: 0, x: 28 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 28 }}
@@ -370,7 +370,7 @@ export function PortfolioChatWorkspace({
               aria-label="Закрыть контекст проекта"
               onClick={() => setContextDrawerContextId(null)}
               className={[
-                'absolute right-6 top-4 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full border text-[#202129] transition-colors duration-150',
+                'absolute right-6 top-4 z-10 flex size-9 cursor-pointer items-center justify-center rounded-full border text-foreground transition-colors duration-150',
                 portfolioSoftSurfaceBorder,
                 portfolioFocusRing,
               ].join(' ')}

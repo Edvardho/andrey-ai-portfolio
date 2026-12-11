@@ -30,7 +30,7 @@ export function PortfolioRailSidebar({
   onContactClick: () => void;
 }) {
   return (
-    <aside className="box-border flex h-full min-h-0 w-[298px] min-w-[298px] max-w-[298px] flex-col overflow-hidden bg-white py-6 pr-[18px]">
+    <aside className="box-border flex h-full min-h-0 w-[298px] min-w-[298px] max-w-[298px] flex-col overflow-hidden py-6 pr-[18px]">
       {showAssistantReturn ? (
         <button
           type="button"
@@ -40,20 +40,20 @@ export function PortfolioRailSidebar({
           className={[
             'mb-8 flex w-[280px] cursor-pointer items-center gap-3 rounded-[18px] border p-4 text-left transition-colors duration-150 disabled:cursor-default',
             portfolioSoftSurfaceBorder,
-            'disabled:border-[#E5E7F1] disabled:bg-[#F2F4FF]',
+            'disabled:border-stroke-strong disabled:bg-active',
             portfolioFocusRing,
           ].join(' ')}
         >
-          <span className="flex size-7 shrink-0 items-center justify-center rounded-[14px] bg-[#F2F4FF] text-[17px] leading-none text-[#202129]">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-[14px] bg-active text-[17px] leading-none text-foreground">
             ✦
           </span>
-          <span className="min-w-0 flex-1 text-[13px] font-normal leading-[1.35] text-[#5E606A]">
+          <span className="min-w-0 flex-1 text-[13px] font-normal leading-[1.35] text-copy">
             {assistantReturnLabel}
           </span>
         </button>
       ) : null}
 
-      <div className="w-[280px] shrink-0 text-[15px] font-medium text-[#151310]">{railTitle}</div>
+      <div className="w-[280px] shrink-0 text-[15px] font-medium text-foreground">{railTitle}</div>
       <div className="mt-4 min-h-0 w-[280px] flex-1 space-y-3 overflow-y-auto overflow-x-hidden pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {railItems.map((item) => (
           <button

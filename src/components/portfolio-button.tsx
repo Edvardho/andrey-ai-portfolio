@@ -32,7 +32,7 @@ export function PortfolioButton({
         'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[999px] border transition-colors duration-150',
         tone === 'primary'
           ? clsx(portfolioPrimaryAction, portfolioPrimaryActionDisabled)
-          : clsx(portfolioSoftSurfaceBorder, 'text-[#5F6474] disabled:border-[#ECECF1] disabled:bg-white disabled:text-[#B5B8C2]'),
+          : clsx(portfolioSoftSurfaceBorder, 'text-copy disabled:border-stroke disabled:bg-surface disabled:text-subtle'),
         size === 'sm' && 'h-9 gap-2 px-[18px] text-[15px] font-medium leading-5',
         size === 'lg' && 'h-[52px] gap-2 px-7 text-[15px] font-medium leading-5',
         size === 'icon-sm' && 'size-[38px] p-0',
